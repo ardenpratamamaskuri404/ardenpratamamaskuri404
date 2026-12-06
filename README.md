@@ -181,7 +181,7 @@ I work across the full development lifecycle—from relational database modeling
 </p>
 
 <p align="center">
-  <img src="./assets/components/contrib-3d-animated.svg" alt="3D Contribution Activity" width="100%" />
+  <img src="./assets/components/contrib-3d-octocat.svg" alt="3D Contribution Activity" width="100%" />
 </p>
 
 ---

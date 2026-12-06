@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const INPUT = path.resolve('profile-3d-contrib/profile-night-green.svg');
-const OUTPUT = path.resolve('assets/components/contrib-3d-animated.svg');
+const OUTPUT = path.resolve('assets/components/contrib-3d-octocat.svg');
 
 let svg = fs.readFileSync(INPUT, 'utf8');
 
@@ -100,7 +100,7 @@ const octocatAnimatedHeader = `
     <!-- Water puddle + reflections -->
     <g transform="translate(74, 112)">
       <ellipse cx="0" cy="0" rx="44" ry="12.5" fill="#8AE0FF">
-        <animate attributeName="rx" values="44;46;44" dur="2.6s" repeatCount="indefinite" />
+        <animate attributeName="rx" values="42;48;42" dur="2.2s" repeatCount="indefinite" />
       </ellipse>
       <ellipse cx="-14" cy="-1" rx="8" ry="3.2" fill="#52C5F4" opacity="0.7" />
       <ellipse cx="-2" cy="1" rx="7" ry="3.5" fill="#52C5F4" opacity="0.7" />
@@ -110,15 +110,15 @@ const octocatAnimatedHeader = `
 
     <!-- Animated Waving Left Tentacle + Drip -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" values="-8 53 84; 13 53 84; -8 53 84" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.1s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="rotate" values="-14 53 84; 18 53 84; -14 53 84" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite" />
       <path d="M55 83 C41 85, 31 79, 24 67 C22 64, 18 65, 19 69 C25 83, 38 91, 55 90 Z" fill="#1F2328" stroke="#52525B" stroke-width="1.2" />
       <circle cx="24" cy="70" r="1.4" fill="#67D4FC" />
       <circle cx="29" cy="76" r="1.5" fill="#67D4FC" />
       <circle cx="36" cy="81" r="1.5" fill="#67D4FC" />
       <!-- Little water drop at tentacle tip -->
       <path d="M18 74 C16 78, 16 80, 18 81 C20 80, 20 78, 18 74 Z" fill="#67D4FC">
-        <animateTransform attributeName="transform" type="translate" values="0 0; 0 3.5; 0 0" dur="1.4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="1;0.45;1" dur="1.4s" repeatCount="indefinite" />
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 5; 0 0" dur="1.3s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0.4;1" dur="1.3s" repeatCount="indefinite" />
       </path>
     </g>
 
@@ -133,9 +133,9 @@ const octocatAnimatedHeader = `
 
     <!-- Gently Bobbing Head + Hoodie + Blinking Face -->
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -2.5; 0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.8s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5.5; 0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.2s" repeatCount="indefinite" />
       <g>
-        <animateTransform attributeName="transform" type="rotate" values="-2 74 56; 2 74 56; -2 74 56" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="3.6s" repeatCount="indefinite" />
+        <animateTransform attributeName="transform" type="rotate" values="-4 74 56; 4 74 56; -4 74 56" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="2.8s" repeatCount="indefinite" />
 
         <!-- Whiskers Left & Right -->
         <g stroke="#A1A1AA" stroke-width="1.2" stroke-linecap="round" fill="none">

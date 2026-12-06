@@ -15,7 +15,7 @@ assets/
 ├── banners/
 │   └── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
 ├── components/
-│   ├── contrib-3d-animated.svg             # Looping animated 3D contribution graph + Octocat header
+│   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
 │   ├── tech-marquee.svg                    # Dual-row scrolling tech stack logo marquee
