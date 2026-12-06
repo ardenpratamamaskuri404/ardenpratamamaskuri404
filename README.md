@@ -23,35 +23,29 @@
 
 ---
 
-<h2><img src="./assets/icons/user.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Me &amp; Focus</h2>
+<h2><img src="./assets/icons/user.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Me</h2>
 
 <table>
   <tr>
     <td width="58%" valign="top">
 
-<h3><img src="./assets/icons/code.svg" width="16" height="16" align="absmiddle" alt="" /> &nbsp;Profile Overview</h3>
+<h3><img src="./assets/icons/code.svg" width="16" height="16" align="absmiddle" alt="" /> &nbsp;Software Engineer</h3>
 
-I'm **Arden Pratama Maskuri**, a **Software Engineer** specializing in **Web &amp; Mobile Development**.
+I'm **Arden Pratama Maskuri**, a **Software Engineer** focused on **Web &amp; Mobile Development**, building scalable applications and clean backend systems.
 
-I build reliable, scalable digital products end-to-end—covering backend architecture, RESTful APIs, relational databases, responsive web applications, and cross-platform mobile apps. My work spans full-stack platforms, real-time systems, map-based applications, and developer tooling published at **[denvora.my.id](https://denvora.my.id)** and showcased on **[ardenpratamamaskuri.my.id](https://ardenpratamamaskuri.my.id)**.
+I work across the full development lifecycle—from relational database modeling, RESTful APIs, and backend services to responsive web interfaces and cross-platform mobile apps. My recent work includes real-time web platforms, interactive map-based applications, and mobile apps showcased on **[ardenpratamamaskuri.my.id](https://ardenpratamamaskuri.my.id)**.
 
 > *"Great software engineering isn't just about writing clean code—it's about understanding the problem deeply, architecting the right solution, and maintaining quality in production."*
-
-**Core Engineering Stack:**
-- **Web &amp; Mobile:** React, Next.js, Vue.js, Astro, React Native (Expo), Flutter, Tailwind CSS
-- **Backend &amp; APIs:** Node.js, Express.js, Laravel, Hono, Prisma ORM, RESTful APIs
-- **Databases &amp; Cloud:** PostgreSQL, MySQL, Supabase, Docker, Vercel
-- **Languages:** TypeScript, JavaScript, Go, PHP
 
 </td>
     <td width="42%" valign="top">
 
 <h3><img src="./assets/icons/target.svg" width="16" height="16" align="absmiddle" alt="" /> &nbsp;Engineering Focus</h3>
 
-- Architecting scalable web and cross-platform mobile applications
-- Designing maintainable backend services and RESTful APIs
-- Structuring clean, production-grade codebases and workflows
-- Delivering practical real-world software solutions end-to-end
+- Full-stack web applications &amp; cross-platform mobile apps
+- Maintainable backend architecture &amp; RESTful API design
+- Relational data modeling &amp; real-time synchronization
+- Clean, tested, production-ready codebases
 
 <br />
 
@@ -60,6 +54,40 @@ I build reliable, scalable digital products end-to-end—covering backend archit
 </div>
 
 </td>
+  </tr>
+</table>
+
+---
+
+<h2><img src="./assets/icons/globe.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Denvora</h2>
+
+<table>
+  <tr>
+    <td width="58%" valign="top">
+      <a href="https://denvora.my.id">
+        <img src="./assets/brand/denvora-logo-dark-transparent.png" alt="Denvora — Turning Thoughts Into Technology" width="210" />
+      </a>
+      <br /><br />
+      <strong>Denvora</strong> (<em>Turning Thoughts Into Technology</em>) is my independent digital product studio and personal brand at <a href="https://denvora.my.id"><strong>denvora.my.id</strong></a>, dedicated to building tested, deployment-ready web and mobile software.
+      <br /><br />
+      <ul>
+        <li><strong>Websites &amp; Templates:</strong> Personal portfolios, SME landing pages, and company profiles built for speed, responsiveness, and clean code handover via Git.</li>
+        <li><strong>Web &amp; Mobile Applications:</strong> Structured full-stack web systems and lightweight Android mobile apps engineered for real-world reliability.</li>
+        <li><strong>Open-Source Tooling:</strong> MIT-licensed developer tools, security scanners, and engineering workflows.</li>
+      </ul>
+    </td>
+    <td width="42%" valign="top">
+      <strong>VORA Engineering Principles</strong>
+      <br /><br />
+      <ul>
+        <li><strong>Vision:</strong> Purpose-driven architecture planned cleanly from the start.</li>
+        <li><strong>Originality:</strong> Structured, authentic UI hierarchy without visual clutter.</li>
+        <li><strong>Reliability:</strong> Input validation, data consistency, and verified builds before release.</li>
+        <li><strong>Advancement:</strong> Modular codebases designed for long-term iteration.</li>
+      </ul>
+      <br />
+      <strong>Brand Links:</strong> <a href="https://denvora.my.id">denvora.my.id</a> &nbsp;&middot;&nbsp; <a href="mailto:hellodenvora@gmail.com">hellodenvora@gmail.com</a>
+    </td>
   </tr>
 </table>
 
@@ -81,11 +109,13 @@ I build reliable, scalable digital products end-to-end—covering backend archit
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>Languages</strong><br /><br />
+      <strong>Languages &amp; Core Web</strong><br /><br />
       <img src="https://img.shields.io/badge/TypeScript-14161D?style=for-the-badge&logo=typescript&logoColor=E4E4E7" alt="TypeScript" />
       <img src="https://img.shields.io/badge/JavaScript-14161D?style=for-the-badge&logo=javascript&logoColor=E4E4E7" alt="JavaScript" />
       <img src="https://img.shields.io/badge/Go-14161D?style=for-the-badge&logo=go&logoColor=E4E4E7" alt="Go" />
       <img src="https://img.shields.io/badge/PHP-14161D?style=for-the-badge&logo=php&logoColor=E4E4E7" alt="PHP" />
+      <img src="https://img.shields.io/badge/HTML5-14161D?style=for-the-badge&logo=html5&logoColor=E4E4E7" alt="HTML5" />
+      <img src="https://img.shields.io/badge/CSS3-14161D?style=for-the-badge&logo=css&logoColor=E4E4E7" alt="CSS3" />
     </td>
     <td align="center" width="50%">
       <strong>Backend &amp; APIs</strong><br /><br />
@@ -117,8 +147,10 @@ I build reliable, scalable digital products end-to-end—covering backend archit
       <img src="https://img.shields.io/badge/Supabase-14161D?style=for-the-badge&logo=supabase&logoColor=E4E4E7" alt="Supabase" />
     </td>
     <td align="center" width="50%">
-      <strong>Cloud &amp; Dev Tools</strong><br /><br />
+      <strong>Cloud, Hosting &amp; Dev Tools</strong><br /><br />
       <img src="https://img.shields.io/badge/Vercel-14161D?style=for-the-badge&logo=vercel&logoColor=E4E4E7" alt="Vercel" />
+      <img src="https://img.shields.io/badge/Netlify-14161D?style=for-the-badge&logo=netlify&logoColor=E4E4E7" alt="Netlify" />
+      <img src="https://img.shields.io/badge/Cloudflare-14161D?style=for-the-badge&logo=cloudflare&logoColor=E4E4E7" alt="Cloudflare" />
       <img src="https://img.shields.io/badge/Docker-14161D?style=for-the-badge&logo=docker&logoColor=E4E4E7" alt="Docker" />
       <img src="https://img.shields.io/badge/Git-14161D?style=for-the-badge&logo=git&logoColor=E4E4E7" alt="Git" />
       <img src="https://img.shields.io/badge/GitHub-14161D?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub" />
@@ -143,9 +175,9 @@ I build reliable, scalable digital products end-to-end—covering backend archit
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&langs_count=6&card_width=455&include_all_commits=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Top Languages" height="178" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&langs_count=6&card_width=455&include_all_commits=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" height="178" />
   &nbsp;
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ardenpratamamaskuri404&theme=dark&utcOffset=7" alt="Productive Commit Hours" height="178" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ardenpratamamaskuri404&theme=dark" alt="Top Languages by Repo" height="178" />
 </p>
 
 ---
@@ -163,5 +195,5 @@ I build reliable, scalable digital products end-to-end—covering backend archit
 </div>
 
 <p align="center">
-  <img src="./assets/components/footer-wave.svg" alt="Footer Wave" width="100%" />
+  <img src="./assets/components/footer-wave.svg" alt="Animated Monochrome Footer Wave" width="100%" />
 </p>

@@ -1,16 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" preserveAspectRatio="none">
   <defs>
     <linearGradient id="waveBack" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#141417" />
+      <stop offset="0%" stop-color="#18181B" />
       <stop offset="50%" stop-color="#27272A" />
-      <stop offset="100%" stop-color="#3F3F46" />
+      <stop offset="100%" stop-color="#52525B" />
     </linearGradient>
     <linearGradient id="waveFront" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#1E1E24" stop-opacity="0.92" />
-      <stop offset="45%" stop-color="#34343B" stop-opacity="0.92" />
-      <stop offset="100%" stop-color="#52525B" stop-opacity="0.95" />
+      <stop offset="0%" stop-color="#222228" stop-opacity="0.88" />
+      <stop offset="50%" stop-color="#3F3F46" stop-opacity="0.90" />
+      <stop offset="100%" stop-color="#71717A" stop-opacity="0.92" />
     </linearGradient>
   </defs>
-  <path fill="url(#waveBack)" d="M0,44 C180,92 360,12 600,48 C840,84 1020,26 1200,52 L1200,140 L0,140 Z" />
-  <path fill="url(#waveFront)" d="M0,68 C240,28 460,96 740,56 C940,28 1080,68 1200,58 L1200,140 L0,140 Z" />
+  <path fill="url(#waveBack)" d="M0,46 C220,94 420,14 660,52 C900,88 1060,24 1200,54 L1200,140 L0,140 Z">
+    <animate
+      attributeName="d"
+      dur="12s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keyTimes="0;0.333;0.667;1"
+      keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
+      values="M0,46 C220,94 420,14 660,52 C900,88 1060,24 1200,54 L1200,140 L0,140 Z;M0,64 C240,18 460,92 720,44 C940,10 1080,76 1200,48 L1200,140 L0,140 Z;M0,38 C200,76 480,28 700,78 C920,108 1080,32 1200,68 L1200,140 L0,140 Z;M0,46 C220,94 420,14 660,52 C900,88 1060,24 1200,54 L1200,140 L0,140 Z"
+    />
+  </path>
+  <path fill="url(#waveFront)" d="M0,72 C260,26 480,98 760,58 C960,30 1090,74 1200,62 L1200,140 L0,140 Z">
+    <animate
+      attributeName="d"
+      dur="10s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keyTimes="0;0.333;0.667;1"
+      keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"
+      values="M0,72 C260,26 480,98 760,58 C960,30 1090,74 1200,62 L1200,140 L0,140 Z;M0,56 C240,92 500,32 760,76 C980,102 1100,44 1200,74 L1200,140 L0,140 Z;M0,82 C280,44 460,72 720,42 C960,18 1090,62 1200,52 L1200,140 L0,140 Z;M0,72 C260,26 480,98 760,58 C960,30 1090,74 1200,62 L1200,140 L0,140 Z"
+    />
+  </path>
 </svg>
