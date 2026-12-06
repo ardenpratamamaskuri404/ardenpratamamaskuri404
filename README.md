@@ -4,26 +4,15 @@
   <img src="./assets/banners/hero-banner.gif" alt="Arden Pratama Maskuri — Software Engineer, Web & Mobile Developer" width="100%" />
 </a>
 
-<br /><br />
-
-<img src="./assets/icons/user.svg" alt="" width="28" height="28" />
-
 <h2>Arden Pratama Maskuri</h2>
 
 <p>
-  <strong>Software Engineer</strong> &nbsp;&middot;&nbsp; <strong>Web Developer</strong> &nbsp;&middot;&nbsp; <strong>Mobile Developer</strong> &nbsp;&middot;&nbsp; <a href="https://denvora.my.id"><strong>denvora.my.id</strong></a>
+  <strong>Software Engineer</strong> &nbsp;&middot;&nbsp; <strong>Web Developer</strong> &nbsp;&middot;&nbsp; <strong>Mobile Developer</strong> &nbsp;&middot;&nbsp; Depok, Indonesia
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Software_Engineer-27272A?style=flat-square" alt="Software Engineer" />
-  <img src="https://img.shields.io/badge/Web_Developer-27272A?style=flat-square" alt="Web Developer" />
-  <img src="https://img.shields.io/badge/Mobile_Developer-27272A?style=flat-square" alt="Mobile Developer" />
-  <img src="https://img.shields.io/badge/Depok,_Indonesia-27272A?style=flat-square" alt="Depok, Indonesia" />
-</p>
-
-<p>
-  <a href="https://ardenpratamamaskuri.my.id"><img src="https://img.shields.io/badge/Portfolio-ardenpratamamaskuri.my.id-18181B?style=for-the-badge&labelColor=0D0F14&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkFGQUZBIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTIgMTJoMjBNMTIgMmExNS4zIDE1LjMgMCAwIDEgNCAxMCAxNS4zIDE1LjMgMCAwIDEtNCAxMCAxNS4zIDE1LjMgMCAwIDEtNC0xMCAxNS4zIDE1LjMgMCAwIDEgNC0xMHoiLz48L3N2Zz4=" alt="Portfolio Website" /></a>
-  <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/Personal_Brand-denvora.my.id-18181B?style=for-the-badge&labelColor=0D0F14&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0ZBRkFGQSI+PHBhdGggZD0iTTEyIDJMMTQuNSA5LjVMMjIgMTJMMTQuNSAxNC41TDEyIDIyTDkuNSAxNC41TDIgMTJMOS41IDkuNVoiLz48L3N2Zz4=" alt="denvora.my.id" /></a>
+  <a href="https://ardenpratamamaskuri.my.id"><img src="https://img.shields.io/badge/Portfolio-18181B?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkFGQUZBIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTIgMTJoMjBNMTIgMmExNS4zIDE1LjMgMCAwIDEgNCAxMCAxNS4zIDE1LjMgMCAwIDEtNCAxMCAxNS4zIDE1LjMgMCAwIDEtNC0xMCAxNS4zIDE1LjMgMCAwIDEgNC0xMHoiLz48L3N2Zz4=" alt="Portfolio — ardenpratamamaskuri.my.id" /></a>
+  <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/denvora.my.id-18181B?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkFGQUZBIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSIxNiAxOCAyMiAxMiAxNiA2Ii8+PHBvbHlsaW5lIHBvaW50cz0iOCA2IDIgMTIgOCAxOCIvPjwvc3ZnPg==" alt="Denvora" /></a>
   <a href="https://www.linkedin.com/in/arden-pratama-maskuri-4049263b3"><img src="https://img.shields.io/badge/LinkedIn-18181B?style=for-the-badge&logo=linkedin&logoColor=FAFAFA" alt="LinkedIn" /></a>
   <a href="https://www.instagram.com/dnprtmmskri/"><img src="https://img.shields.io/badge/Instagram-18181B?style=for-the-badge&logo=instagram&logoColor=FAFAFA" alt="Instagram" /></a>
   <a href="https://www.youtube.com/@dennothingmore"><img src="https://img.shields.io/badge/YouTube-18181B?style=for-the-badge&logo=youtube&logoColor=FAFAFA" alt="YouTube" /></a>
@@ -32,7 +21,7 @@
 
 </div>
 
-<img src="./assets/components/section-divider.svg" width="100%" alt="" />
+---
 
 <h2><img src="./assets/icons/user.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Me &amp; Focus</h2>
 
@@ -44,7 +33,7 @@
 
 I'm **Arden Pratama Maskuri**, a **Software Engineer** specializing in **Web &amp; Mobile Development**.
 
-I build reliable, scalable digital products end-to-end—covering backend architecture, RESTful APIs, relational databases, responsive web applications, and cross-platform mobile apps. My experience spans full-stack platforms, real-time systems, map-based applications, and developer tooling published under my personal brand **[denvora.my.id](https://denvora.my.id)**.
+I build reliable, scalable digital products end-to-end—covering backend architecture, RESTful APIs, relational databases, responsive web applications, and cross-platform mobile apps. My work spans full-stack platforms, real-time systems, map-based applications, and developer tooling published at **[denvora.my.id](https://denvora.my.id)** and showcased on **[ardenpratamamaskuri.my.id](https://ardenpratamamaskuri.my.id)**.
 
 > *"Great software engineering isn't just about writing clean code—it's about understanding the problem deeply, architecting the right solution, and maintaining quality in production."*
 
@@ -74,7 +63,7 @@ I build reliable, scalable digital products end-to-end—covering backend archit
   </tr>
 </table>
 
-<img src="./assets/components/section-divider.svg" width="100%" alt="" />
+---
 
 <h2><img src="./assets/icons/layers.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Tech Stack</h2>
 
@@ -143,64 +132,23 @@ I build reliable, scalable digital products end-to-end—covering backend archit
 
 </div>
 
-<br />
-
-<img src="./assets/components/section-divider.svg" width="100%" alt="" />
-
-<h2><img src="./assets/icons/folder-git.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Featured Projects</h2>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/ardenpratamamaskuri404/denvora-groundwork-mcp">denvora-groundwork-mcp</a></strong><br />
-      <sub>TypeScript &middot; MCP Server</sub><br /><br />
-      Local deterministic verification and spec-driven planning MCP server for AI coding assistants—verifies npm packages, AST symbols, and CVEs before code is written.
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/ardenpratamamaskuri404/denvora-sentinel">denvora-sentinel</a></strong><br />
-      <sub>Go &middot; CLI &amp; TUI Security Toolkit</sub><br /><br />
-      Cybersecurity scanner for secrets, configs, dependencies, Go AST code, git history, SBOMs, and domain safety with SARIF &amp; HTML reports.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">denvora-ai-skills</a></strong><br />
-      <sub>Python &middot; Developer Workflows</sub><br /><br />
-      Curated collection of reusable AI agent skills, workflows, and engineering guardrails designed to enhance coding productivity.
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/ardenpratamamaskuri404/Denvora-Lexora-Web">Denvora-Lexora-Web</a></strong><br />
-      <sub>Next.js &middot; Express &middot; MySQL</sub><br /><br />
-      Full-stack digital library management system for school book lending, catalog management, and role-based member transactions.
-    </td>
-  </tr>
-</table>
-
-<img src="./assets/components/section-divider.svg" width="100%" alt="" />
+---
 
 <h2><img src="./assets/icons/bar-chart.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;GitHub Stats &amp; Activity</h2>
 
-<div align="center">
+<p align="center">
+  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&include_all_commits=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" height="165" />
+  &nbsp;
+  <img src="https://streak-stats.demolab.com/?user=ardenpratamamaskuri404&background=151515&border=27272A&border_radius=8&stroke=27272A&ring=E4E4E7&fire=E4E4E7&currStreakNum=FAFAFA&sideNums=E4E4E7&currStreakLabel=A1A1AA&sideLabels=A1A1AA&dates=71717A" alt="Arden's GitHub Streak" height="165" />
+</p>
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&include_all_commits=true&count_private=true&bg_color=0D0F14&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=10" alt="Arden's GitHub Stats" width="100%" />
-    </td>
-    <td align="center" width="50%">
-      <img src="https://streak-stats.demolab.com/?user=ardenpratamamaskuri404&background=0D0F14&border=27272A&border_radius=10&stroke=27272A&ring=E4E4E7&fire=E4E4E7&currStreakNum=FAFAFA&sideNums=E4E4E7&currStreakLabel=A1A1AA&sideLabels=A1A1AA&dates=71717A" alt="Arden's GitHub Streak" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&include_all_commits=true&count_private=true&bg_color=0D0F14&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=10" alt="Top Languages" />
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&langs_count=6&card_width=455&include_all_commits=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Top Languages" height="178" />
+  &nbsp;
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=ardenpratamamaskuri404&theme=dark&utcOffset=7" alt="Productive Commit Hours" height="178" />
+</p>
 
-</div>
-
-<img src="./assets/components/section-divider.svg" width="100%" alt="" />
+---
 
 <h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Contribution Snake</h2>
 

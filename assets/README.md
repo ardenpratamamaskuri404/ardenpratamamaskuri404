@@ -17,7 +17,6 @@ assets/
 ├── components/
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
-│   ├── section-divider.svg                 # Subtle monochrome 4-point star divider
 │   ├── tech-marquee.svg                    # Dual-row scrolling tech stack logo marquee
 │   └── terminal-typing.svg                 # Animated terminal prompt card
 └── icons/
@@ -35,6 +34,6 @@ assets/
 ## Palette
 
 - **Obsidian Base:** `#09090B` / `#0D0F14`
-- **Charcoal Card:** `#12141B` / `#18181B`
+- **Charcoal Card:** `#151515` / `#18181B`
 - **Slate Border:** `#27272A` / `#3F3F46`
 - **Silver Text:** `#FAFAFA` / `#E4E4E7` / `#A1A1AA`
