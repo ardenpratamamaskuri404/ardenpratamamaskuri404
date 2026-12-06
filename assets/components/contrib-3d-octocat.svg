@@ -35,12 +35,12 @@ fill-opacity: 0.5;
   </radialGradient>
   <clipPath id="typeClipMain">
     <rect x="0" y="0" width="0" height="46">
-      <animate attributeName="width" calcMode="discrete" values="0;0;22.8;45.6;68.4;91.2;114;136.8;136.8;0" keyTimes="0;0.02;0.048;0.076;0.104;0.132;0.16;0.188;0.9;1" dur="8s" repeatCount="indefinite" />
+      <animate attributeName="width" calcMode="discrete" values="22.8;45.6;68.4;91.2;114;136.8;136.8;22.8" keyTimes="0;0.03;0.056;0.082;0.108;0.134;0.96;1" dur="7s" repeatCount="indefinite" />
     </rect>
   </clipPath>
   <clipPath id="typeClipSub">
     <rect x="0" y="0" width="0" height="24">
-      <animate attributeName="width" calcMode="discrete" values="0;0;9;18;27;36;45;54;63;72;81;90;99;108;117;126;135;144;153;162;171;180;189;198;207;216;225;234;234;0" keyTimes="0;0.22;0.234;0.248;0.262;0.276;0.29;0.304;0.318;0.332;0.346;0.36;0.374;0.388;0.402;0.416;0.43;0.444;0.458;0.472;0.486;0.5;0.514;0.528;0.542;0.556;0.57;0.584;0.9;1" dur="8s" repeatCount="indefinite" />
+      <animate attributeName="width" calcMode="discrete" values="0;9;18;27;36;45;54;63;72;81;90;99;108;117;126;135;144;153;162;171;180;189;198;207;216;225;234;234;0" keyTimes="0;0.17;0.183;0.196;0.209;0.222;0.235;0.248;0.261;0.274;0.287;0.3;0.313;0.326;0.339;0.352;0.365;0.378;0.391;0.404;0.417;0.43;0.443;0.456;0.469;0.482;0.495;0.96;1" dur="7s" repeatCount="indefinite" />
     </rect>
   </clipPath>
 </defs>
@@ -146,8 +146,8 @@ fill-opacity: 0.5;
     </g>
     <!-- Caret on Line 1 while typing main word -->
     <rect x="0" y="7" width="3" height="32" rx="1.5" fill="#FAFAFA">
-      <animate attributeName="x" calcMode="discrete" values="2;2;24.8;47.6;70.4;93.2;116;138.8;138.8;2" keyTimes="0;0.02;0.048;0.076;0.104;0.132;0.16;0.188;0.9;1" dur="8s" repeatCount="indefinite" />
-      <animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;1;0;0;0" keyTimes="0;0.04;0.08;0.12;0.16;0.20;0.90;1" dur="8s" repeatCount="indefinite" />
+      <animate attributeName="x" calcMode="discrete" values="24.8;47.6;70.4;93.2;116;138.8;138.8;24.8" keyTimes="0;0.03;0.056;0.082;0.108;0.134;0.96;1" dur="7s" repeatCount="indefinite" />
+      <animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;0" keyTimes="0;0.04;0.08;0.16;0.97" dur="7s" repeatCount="indefinite" />
     </rect>
 
     <!-- Line 2: silver "> 3D Contribution Activity" typed letter-by-letter right beneath -->
@@ -156,8 +156,8 @@ fill-opacity: 0.5;
         <text x="0" y="17" fill="#A1A1AA" font-size="15" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">&gt; 3D Contribution Activity</text>
       </g>
       <rect x="0" y="3" width="2.2" height="17" rx="1" fill="#E4E4E7" opacity="0">
-        <animate attributeName="x" calcMode="discrete" values="2;2;11;20;29;38;47;56;65;74;83;92;101;110;119;128;137;146;155;164;173;182;191;200;209;218;227;236;236;2" keyTimes="0;0.22;0.234;0.248;0.262;0.276;0.29;0.304;0.318;0.332;0.346;0.36;0.374;0.388;0.402;0.416;0.43;0.444;0.458;0.472;0.486;0.5;0.514;0.528;0.542;0.556;0.57;0.584;0.9;1" dur="8s" repeatCount="indefinite" />
-        <animate attributeName="opacity" calcMode="discrete" values="0;1;1;0;1;0;1;0;1;0;0" keyTimes="0;0.20;0.58;0.64;0.70;0.76;0.82;0.88;0.92;0.96;1" dur="8s" repeatCount="indefinite" />
+        <animate attributeName="x" calcMode="discrete" values="2;11;20;29;38;47;56;65;74;83;92;101;110;119;128;137;146;155;164;173;182;191;200;209;218;227;236;236;2" keyTimes="0;0.17;0.183;0.196;0.209;0.222;0.235;0.248;0.261;0.274;0.287;0.3;0.313;0.326;0.339;0.352;0.365;0.378;0.391;0.404;0.417;0.43;0.443;0.456;0.469;0.482;0.495;0.96;1" dur="7s" repeatCount="indefinite" />
+        <animate attributeName="opacity" calcMode="discrete" values="0;1;1;0;1;0;1;0;1;0;0" keyTimes="0;0.16;0.52;0.58;0.64;0.70;0.76;0.82;0.88;0.94;0.97" dur="7s" repeatCount="indefinite" />
       </rect>
     </g>
   </g>

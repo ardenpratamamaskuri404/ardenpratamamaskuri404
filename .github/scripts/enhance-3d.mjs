@@ -41,22 +41,22 @@ svg = svg.replace(
 );
 
 // 4. Build exact discrete typing steps (monospace advance = 0.6 * font-size)
-const TYPE_DUR = 8; // seconds full loop
+const TYPE_DUR = 7; // seconds full loop
 
-function buildDiscreteSteps(text, startFrac, stepFrac, charW, endPauseFrac) {
-  const vals = [0];
-  const times = [0];
+function buildDiscreteSteps(text, startFrac, stepFrac, charW, endPauseFrac, initialChars = 0) {
+  const vals = [];
+  const times = [];
   if (startFrac > 0) {
-    vals.push(0);
-    times.push(Number(startFrac.toFixed(4)));
+    vals.push(Number((initialChars * charW).toFixed(1)));
+    times.push(0);
   }
-  for (let i = 1; i <= text.length; i++) {
+  for (let i = Math.max(1, initialChars + 1); i <= text.length; i++) {
     vals.push(Number((i * charW).toFixed(1)));
-    times.push(Number((startFrac + i * stepFrac).toFixed(4)));
+    times.push(Number((startFrac + (i - (initialChars + 1)) * stepFrac).toFixed(4)));
   }
   vals.push(Number((text.length * charW).toFixed(1)));
   times.push(Number(endPauseFrac.toFixed(4)));
-  vals.push(0);
+  vals.push(Number((initialChars * charW).toFixed(1)));
   times.push(1);
   return {
     widths: vals.join(';'),
@@ -66,10 +66,10 @@ function buildDiscreteSteps(text, startFrac, stepFrac, charW, endPauseFrac) {
 }
 
 const mainText = 'github'; // 6 chars @ 38px -> charW = 22.8
-const mainSteps = buildDiscreteSteps(mainText, 0.02, 0.028, 22.8, 0.90);
+const mainSteps = buildDiscreteSteps(mainText, 0.03, 0.026, 22.8, 0.96, 1);
 
 const subText = '> 3D Contribution Activity'; // 26 chars @ 15px -> charW = 9.0
-const subSteps = buildDiscreteSteps(subText, 0.22, 0.014, 9.0, 0.90);
+const subSteps = buildDiscreteSteps(subText, 0.17, 0.013, 9.0, 0.96, 0);
 
 // Caret visibility toggles seamlessly between line 1 and line 2
 const octocatAnimatedHeader = `
@@ -193,7 +193,7 @@ const octocatAnimatedHeader = `
     <!-- Caret on Line 1 while typing main word -->
     <rect x="0" y="7" width="3" height="32" rx="1.5" fill="#FAFAFA">
       <animate attributeName="x" calcMode="discrete" values="${mainSteps.xs}" keyTimes="${mainSteps.keyTimes}" dur="${TYPE_DUR}s" repeatCount="indefinite" />
-      <animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;1;0;0;0" keyTimes="0;0.04;0.08;0.12;0.16;0.20;0.90;1" dur="${TYPE_DUR}s" repeatCount="indefinite" />
+      <animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;0" keyTimes="0;0.04;0.08;0.16;0.97" dur="${TYPE_DUR}s" repeatCount="indefinite" />
     </rect>
 
     <!-- Line 2: silver "> 3D Contribution Activity" typed letter-by-letter right beneath -->
@@ -203,7 +203,7 @@ const octocatAnimatedHeader = `
       </g>
       <rect x="0" y="3" width="2.2" height="17" rx="1" fill="#E4E4E7" opacity="0">
         <animate attributeName="x" calcMode="discrete" values="${subSteps.xs}" keyTimes="${subSteps.keyTimes}" dur="${TYPE_DUR}s" repeatCount="indefinite" />
-        <animate attributeName="opacity" calcMode="discrete" values="0;1;1;0;1;0;1;0;1;0;0" keyTimes="0;0.20;0.58;0.64;0.70;0.76;0.82;0.88;0.92;0.96;1" dur="${TYPE_DUR}s" repeatCount="indefinite" />
+        <animate attributeName="opacity" calcMode="discrete" values="0;1;1;0;1;0;1;0;1;0;0" keyTimes="0;0.16;0.52;0.58;0.64;0.70;0.76;0.82;0.88;0.94;0.97" dur="${TYPE_DUR}s" repeatCount="indefinite" />
       </rect>
     </g>
   </g>
