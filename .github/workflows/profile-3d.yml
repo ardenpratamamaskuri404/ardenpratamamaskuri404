@@ -18,6 +18,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+      - name: Enhance 3D SVG with continuous animation & Octocat header
+        run: node .github/scripts/enhance-3d.mjs
       - name: Commit & Push
         run: |
           git config user.name github-actions
