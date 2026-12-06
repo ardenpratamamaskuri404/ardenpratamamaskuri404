@@ -63,20 +63,20 @@ I work across the full development lifecycle—from relational database modeling
 
 <table>
   <tr>
-    <td width="58%" valign="top">
+    <td width="54%" valign="top">
       <a href="https://denvora.my.id">
         <img src="./assets/brand/denvora-logo-dark-transparent.png" alt="Denvora — Turning Thoughts Into Technology" width="210" />
       </a>
       <br /><br />
-      <strong>Denvora</strong> (<em>Turning Thoughts Into Technology</em>) is my independent digital product studio and personal brand at <a href="https://denvora.my.id"><strong>denvora.my.id</strong></a>, dedicated to building tested, deployment-ready web and mobile software.
+      <strong>Denvora</strong> (<em>Turning Thoughts Into Technology</em>) is an independent digital product studio and engineering brand focused on building tested, deployment-ready web and mobile software.
       <br /><br />
       <ul>
-        <li><strong>Websites &amp; Templates:</strong> Personal portfolios, SME landing pages, and company profiles built for speed, responsiveness, and clean code handover via Git.</li>
-        <li><strong>Web &amp; Mobile Applications:</strong> Structured full-stack web systems and lightweight Android mobile apps engineered for real-world reliability.</li>
-        <li><strong>Open-Source Tooling:</strong> MIT-licensed developer tools, security scanners, and engineering workflows.</li>
+        <li><strong>Websites &amp; Templates:</strong> Personal portfolios, SME landing pages, and company profiles built for speed and clean Git handover.</li>
+        <li><strong>Web &amp; Mobile Apps:</strong> Structured full-stack web systems and lightweight Android applications.</li>
+        <li><strong>Open-Source Tooling:</strong> MIT-licensed developer tools and engineering workflows.</li>
       </ul>
     </td>
-    <td width="42%" valign="top">
+    <td width="46%" valign="top">
       <strong>VORA Engineering Principles</strong>
       <br /><br />
       <ul>
@@ -86,7 +86,9 @@ I work across the full development lifecycle—from relational database modeling
         <li><strong>Advancement:</strong> Modular codebases designed for long-term iteration.</li>
       </ul>
       <br />
-      <strong>Brand Links:</strong> <a href="https://denvora.my.id">denvora.my.id</a> &nbsp;&middot;&nbsp; <a href="mailto:hellodenvora@gmail.com">hellodenvora@gmail.com</a>
+      <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/Website-denvora.my.id-14161D?style=flat-square&labelColor=09090B" alt="denvora.my.id" /></a>
+      &nbsp;
+      <a href="mailto:hellodenvora@gmail.com"><img src="https://img.shields.io/badge/Contact-hellodenvora%40gmail.com-14161D?style=flat-square&labelColor=09090B" alt="hellodenvora@gmail.com" /></a>
     </td>
   </tr>
 </table>
@@ -169,13 +171,13 @@ I work across the full development lifecycle—from relational database modeling
 <h2><img src="./assets/icons/bar-chart.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;GitHub Stats &amp; Activity</h2>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" width="31%" />
+  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" width="32%" />
   <img src="https://streak-stats.demolab.com/?user=ardenpratamamaskuri404&background=151515&border=27272A&border_radius=8&stroke=27272A&ring=E4E4E7&fire=E4E4E7&currStreakNum=FAFAFA&sideNums=E4E4E7&currStreakLabel=A1A1AA&sideLabels=A1A1AA&dates=71717A" alt="Arden's GitHub Streak" width="33%" />
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&langs_count=6&card_width=395&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" width="31%" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&layout=compact&langs_count=6&card_width=395&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" width="32%" />
 </p>
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-green.svg" alt="3D Contribution Activity" width="100%" />
+  <img src="./profile-3d-contrib/profile-night-green.svg" alt="3D Contribution Activity" width="72%" />
 </p>
 
 ---
