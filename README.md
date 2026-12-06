@@ -172,12 +172,12 @@ I work across the full development lifecycle—from relational database modeling
 <h2><img src="./assets/icons/github.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;GitHub Stats &amp; Activity</h2>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&card_width=450&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" width="49.4%" />
+  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&card_width=450&cache_seconds=1800&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" width="49.4%" />
   <img src="https://streak-stats.demolab.com/?user=ardenpratamamaskuri404&card_width=450&card_height=245&background=151515&border=27272A&border_radius=8&stroke=27272A&ring=E4E4E7&fire=E4E4E7&currStreakNum=FAFAFA&sideNums=E4E4E7&currStreakLabel=A1A1AA&sideLabels=A1A1AA&dates=71717A" alt="Arden's GitHub Streak" width="49.4%" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&langs_count=5&card_width=916&count_private=true&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" width="100%" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&langs_count=5&card_width=916&count_private=true&cache_seconds=1800&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" width="100%" />
 </p>
 
 <p align="center">
