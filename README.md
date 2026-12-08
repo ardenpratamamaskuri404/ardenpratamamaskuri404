@@ -1,9 +1,5 @@
 <div align="center">
 
-<a href="https://ardenpratamamaskuri.my.id">
-  <img src="./assets/banners/hero-banner.gif" alt="Arden Pratama Maskuri — Software Engineer, Web & Mobile Developer" width="100%" />
-</a>
-
 <h2>Arden Pratama Maskuri</h2>
 
 <p>
@@ -19,10 +15,6 @@
   <a href="https://youtube.com/@dnprtmajaa?si=GJTlmqBxI96QeZ-X"><img src="https://img.shields.io/badge/YouTube-18181B?style=for-the-badge&logo=youtube&logoColor=FAFAFA" alt="YouTube" /></a>
   <a href="mailto:pratamaardenm24@gmail.com"><img src="https://img.shields.io/badge/Email-18181B?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="Email" /></a>
 </p>
-
-<br />
-
-<img src="./assets/components/terminal-typing.svg" alt="Building digital experiences through code..." width="540" />
 
 </div>
 
@@ -188,31 +180,22 @@ I work across the full development lifecycle—from relational database modeling
 
 <h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Arcade Contribution Graphs</h2>
 
-<table>
-  <tr>
-    <td>
-      <strong>Galaga Preview</strong> &nbsp;&middot;&nbsp; <sub>Fighter ship clearing live GitHub contribution waves</sub>
-      <br /><br />
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph.svg" />
-        <img alt="Galaga Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" width="100%" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <strong>Bomberman Preview</strong> &nbsp;&middot;&nbsp; <sub>Automated arena blasting live GitHub commit blocks</sub>
-      <br /><br />
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph.svg" />
-        <img alt="Bomberman Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" width="100%" />
-      </picture>
-    </td>
-  </tr>
-</table>
+<p><strong>Galaga Preview</strong> &nbsp;&middot;&nbsp; <sub>Fighter ship clearing live GitHub contribution waves</sub></p>
 
 <p align="center">
-  <img src="./assets/components/footer-wave.svg" alt="Animated Monochrome Footer Wave" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph.svg" />
+    <img alt="Galaga Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p><strong>Bomberman Preview</strong> &nbsp;&middot;&nbsp; <sub>Automated arena blasting live GitHub commit blocks</sub></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph.svg" />
+    <img alt="Bomberman Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" width="100%" />
+  </picture>
 </p>
