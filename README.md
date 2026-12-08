@@ -53,40 +53,40 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
 
 <table>
   <tr>
-    <th align="left">Repository</th>
-    <th align="left">Description</th>
-    <th align="center">Stack</th>
-    <th align="center">Link</th>
+    <th align="left" width="27%">Repository</th>
+    <th align="left" width="46%">Description</th>
+    <th align="center" width="16%">Stack</th>
+    <th align="center" width="11%">Link</th>
   </tr>
   <tr>
-    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">denvora-ai-skills</a></strong></td>
+    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">denvora&#8209;ai&#8209;skills</a></strong></td>
     <td>Curated collection of AI agent skills, workflows, and reusable developer tools.</td>
-    <td align="center"><img src="https://img.shields.io/badge/Python-141922?style=flat-square&logo=python&logoColor=3776AB" alt="Python" /></td>
-    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">View Repo</a></td>
+    <td align="center"><img src="https://img.shields.io/badge/Python-141922?style=flat-square&logo=python&logoColor=3776AB" height="22" alt="Python" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">Open&nbsp;&#8594;</a></td>
   </tr>
   <tr>
-    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-groundwork-mcp">denvora-groundwork-mcp</a></strong></td>
+    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-groundwork-mcp">denvora&#8209;groundwork&#8209;mcp</a></strong></td>
     <td>MCP server that helps AI coding assistants verify packages and APIs before use and turn ideas into checked plans.</td>
-    <td align="center"><img src="https://img.shields.io/badge/TypeScript-141922?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" /></td>
-    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-groundwork-mcp">View Repo</a></td>
+    <td align="center"><img src="https://img.shields.io/badge/TypeScript-141922?style=flat-square&logo=typescript&logoColor=3178C6" height="22" alt="TypeScript" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-groundwork-mcp">Open&nbsp;&#8594;</a></td>
   </tr>
   <tr>
-    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-biz-skills">denvora-biz-skills</a></strong></td>
+    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-biz-skills">denvora&#8209;biz&#8209;skills</a></strong></td>
     <td>Agent skills for freelancers and small digital businesses to turn client chats into briefs, quotes, and launch plans.</td>
-    <td align="center"><img src="https://img.shields.io/badge/JavaScript-141922?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" /></td>
-    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-biz-skills">View Repo</a></td>
+    <td align="center"><img src="https://img.shields.io/badge/JavaScript-141922?style=flat-square&logo=javascript&logoColor=F7DF1E" height="22" alt="JavaScript" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-biz-skills">Open&nbsp;&#8594;</a></td>
   </tr>
   <tr>
-    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-sentinel">denvora-sentinel</a></strong></td>
+    <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-sentinel">denvora&#8209;sentinel</a></strong></td>
     <td>Go CLI &amp; TUI cybersecurity toolkit to scan secrets, configs, dependencies, Go AST, git history, SBOMs, and URLs.</td>
-    <td align="center"><img src="https://img.shields.io/badge/Go-141922?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" /></td>
-    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-sentinel">View Repo</a></td>
+    <td align="center"><img src="https://img.shields.io/badge/Go-141922?style=flat-square&logo=go&logoColor=00ADD8" height="22" alt="Go" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/denvora-sentinel">Open&nbsp;&#8594;</a></td>
   </tr>
   <tr>
     <td><strong><a href="https://github.com/ardenpratamamaskuri404/Rowforge">Rowforge</a></strong></td>
     <td>Local-first data processing from plain commands to filter, split, clean, and merge huge Excel/CSV files offline.</td>
-    <td align="center"><img src="https://img.shields.io/badge/Rust-141922?style=flat-square&logo=rust&logoColor=DEA584" alt="Rust" /></td>
-    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/Rowforge">View Repo</a></td>
+    <td align="center"><img src="https://img.shields.io/badge/Rust-141922?style=flat-square&logo=rust&logoColor=DEA584" height="22" alt="Rust" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/Rowforge">Open&nbsp;&#8594;</a></td>
   </tr>
 </table>
 
