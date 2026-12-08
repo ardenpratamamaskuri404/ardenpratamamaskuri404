@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="./assets/banners/profile-hero.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
+<br />
+
+<img src="./assets/banners/profile-banner.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
 
 <br /><br />
 
@@ -99,7 +101,7 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
 <h2><img src="./assets/icons/layers.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Tech Stack</h2>
 
 <p align="center">
-  <img src="./assets/components/stack-playground.svg" alt="Arden Pratama Maskuri — 3D Categorized Tech Stack" width="100%" />
+  <img src="./assets/components/stack-playground-v2.svg" alt="Arden Pratama Maskuri — 3D Categorized Tech Stack" width="100%" />
 </p>
 
 ---

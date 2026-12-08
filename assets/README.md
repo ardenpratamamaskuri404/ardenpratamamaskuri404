@@ -14,12 +14,12 @@ assets/
 │   └── denvora-mark-light.png              # Official Denvora "D" mark (light mode)
 ├── banners/
 │   ├── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
-│   └── profile-hero.svg                    # Compact top hero banner with GitHub avatar & social links
+│   └── profile-banner.svg                  # Spacious top hero banner with avatar, animated greeting & lights
 ├── components/
 │   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
-│   ├── stack-playground.svg                # 3D categorized stack board with roaming logos & neon trails
+│   ├── stack-playground-v2.svg             # 3D categorized stack board where all logos take turns roaming & resting home
 │   ├── stats-card.svg                      # Live colorful 3D GitHub Stats card with chasing neon border lights
 │   ├── streak-card.svg                     # Live GitHub Streak card with dynamic fire & fixed flame ring
 │   ├── tech-marquee.svg                    # Dual-row scrolling brand-colored tech stack marquee + chasing lights

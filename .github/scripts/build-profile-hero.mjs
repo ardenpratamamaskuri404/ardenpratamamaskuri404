@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const AVATAR_URL = 'https://avatars.githubusercontent.com/u/179373020?v=4&s=256';
-const OUT_PATH = path.resolve('assets/banners/profile-hero.svg');
+const OUT_PATH = path.resolve('assets/banners/profile-banner.svg');
 
 const res = await fetch(AVATAR_URL);
 if (!res.ok) throw new Error(`Failed to fetch avatar: ${res.status}`);

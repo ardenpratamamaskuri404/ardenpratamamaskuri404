@@ -2,10 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const marqueePath = path.resolve('assets/components/tech-marquee.svg');
-const outPath = path.resolve('assets/components/stack-playground.svg');
+const outPath = path.resolve('assets/components/stack-playground-v2.svg');
 const marqueeSvg = fs.readFileSync(marqueePath, 'utf8');
 
-// Extract unique { label, pathD, fill } from tech-marquee.svg
+// Extract unique { label, pathD, fill } from tech-marquee.svg (strip purple -> crisp cyan)
 const iconMap = new Map();
 const pillRegex =
   /<g class="pill"[^>]*>[\s\S]*?<g transform="translate\(13, 11\) scale\(0\.75\)">\s*([\s\S]*?)\s*<\/g>\s*<text[^>]*>([^<]+)<\/text>/g;
@@ -16,16 +16,15 @@ while ((m = pillRegex.exec(marqueeSvg)) !== null) {
   if (!iconMap.has(label)) {
     const dMatch = inner.match(/d="([^"]+)"/);
     const fillMatch = inner.match(/fill="([^"]+)"/);
+    let color = fillMatch ? fillMatch[1] : '#E4E4E7';
+    if (color.toUpperCase() === '#A78BFA') color = '#38BDF8';
     if (dMatch) {
-      iconMap.set(label, {
-        label,
-        d: dMatch[1],
-        color: fillMatch ? fillMatch[1] : '#E4E4E7',
-      });
+      iconMap.set(label, { label, d: dMatch[1], color });
     }
   }
 }
 
+// No purple anywhere; all items participate in staggered roam -> pause-at-home cycles
 const CATEGORIES = [
   {
     title: 'Languages & Core Web',
@@ -35,10 +34,6 @@ const CATEGORIES = [
     h: 124,
     accent: '#38BDF8',
     items: ['TypeScript', 'JavaScript', 'Go', 'PHP', 'HTML5', 'CSS3'],
-    roamers: [
-      { idx: 0, dx: 260, dy: 52, dur: '6.5s', begin: '0s' },
-      { idx: 2, dx: -165, dy: 48, dur: '7.2s', begin: '1.2s' },
-    ],
   },
   {
     title: 'Backend & APIs',
@@ -48,10 +43,6 @@ const CATEGORIES = [
     h: 124,
     accent: '#34D399',
     items: ['Node.js', 'Express.js', 'Hono', 'Laravel'],
-    roamers: [
-      { idx: 0, dx: 255, dy: 46, dur: '6.8s', begin: '0.6s' },
-      { idx: 3, dx: -190, dy: -42, dur: '7.5s', begin: '2.0s' },
-    ],
   },
   {
     title: 'Frontend & Mobile',
@@ -59,13 +50,8 @@ const CATEGORIES = [
     y: 152,
     w: 888,
     h: 118,
-    accent: '#A78BFA',
+    accent: '#22D3EE',
     items: ['React', 'Next.js', 'Vue.js', 'Astro', 'Tailwind CSS', 'React Native', 'Expo', 'Flutter'],
-    roamers: [
-      { idx: 0, dx: 480, dy: 38, dur: '8.0s', begin: '0.4s' },
-      { idx: 2, dx: 260, dy: -36, dur: '7.4s', begin: '2.2s' },
-      { idx: 7, dx: -440, dy: 36, dur: '8.4s', begin: '1.1s' },
-    ],
   },
   {
     title: 'Databases & ORMs',
@@ -75,10 +61,6 @@ const CATEGORIES = [
     h: 130,
     accent: '#60A5FA',
     items: ['PostgreSQL', 'MySQL', 'Prisma', 'Supabase'],
-    roamers: [
-      { idx: 0, dx: 245, dy: 46, dur: '7.0s', begin: '0.8s' },
-      { idx: 3, dx: -195, dy: -42, dur: '6.6s', begin: '2.4s' },
-    ],
   },
   {
     title: 'Cloud, Hosting & Dev Tools',
@@ -88,14 +70,9 @@ const CATEGORIES = [
     h: 130,
     accent: '#FB923C',
     items: ['Vercel', 'Netlify', 'Cloudflare', 'Docker', 'Git', 'GitHub', 'Figma', 'VS Code'],
-    roamers: [
-      { idx: 3, dx: 210, dy: -48, dur: '7.6s', begin: '0.3s' },
-      { idx: 6, dx: -225, dy: -46, dur: '7.0s', begin: '1.7s' },
-    ],
   },
 ];
 
-// Compute pill layout inside each category box
 function layoutCategory(cat) {
   const padX = 16;
   const startY = 44;
@@ -129,25 +106,25 @@ function layoutCategory(cat) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 let boxesSvg = '';
-let pillsSvg = '';
+let ghostSvg = '';
 let trailsSvg = '';
-let roamerSvg = '';
+let roamersSvg = '';
+
+// Cycle: 12s total -> 4.3s roaming (0 -> 0.36), then 7.7s cleanly parked & resting at home (0.36 -> 1)
+const CYCLE_DUR = 12;
 
 CATEGORIES.forEach((cat, ci) => {
   const perim = Math.round(2 * (cat.w + cat.h) - 20);
   const seg = 110;
   const gap = perim - seg;
   boxesSvg += `
-  <!-- Category Card: ${esc(cat.title)} -->
   <g>
     <rect x="${cat.x}" y="${cat.y + 3}" width="${cat.w}" height="${cat.h}" rx="12" fill="#07080B" opacity="0.7" />
     <rect x="${cat.x}" y="${cat.y}" width="${cat.w}" height="${cat.h}" rx="12" fill="url(#cardSurf)" stroke="#27272A" stroke-width="1.2" />
     <rect x="${cat.x + 1}" y="${cat.y + 1}" width="${cat.w - 2}" height="${cat.h - 2}" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" />
-    <!-- Animated corner/border neon light -->
     <rect x="${cat.x}" y="${cat.y}" width="${cat.w}" height="${cat.h}" rx="12" fill="none" stroke="${cat.accent}" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="${seg} ${gap}" opacity="0.85" filter="url(#spGlow)">
       <animate attributeName="stroke-dashoffset" from="${-ci * 180}" to="${-perim - ci * 180}" dur="${4.5 + ci * 0.4}s" repeatCount="indefinite" />
     </rect>
-    <!-- Pulsing status LED + Category Title -->
     <circle cx="${cat.x + 18}" cy="${cat.y + 22}" r="3.2" fill="${cat.accent}" filter="url(#spGlow)">
       <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" begin="${ci * 0.35}s" repeatCount="indefinite" />
     </circle>
@@ -155,86 +132,79 @@ CATEGORIES.forEach((cat, ci) => {
   </g>`;
 
   const placed = layoutCategory(cat);
-  const roamerIndices = new Set(cat.roamers.map((r) => r.idx));
+  const stepDelay = CYCLE_DUR / Math.max(1, placed.length);
 
   placed.forEach((p, idx) => {
-    const rMeta = cat.roamers.find((r) => r.idx === idx);
-    if (!rMeta) {
-      // Stationary 3D pill with subtle breathing highlight
-      pillsSvg += `
+    // Subtle dashed home slot underneath every logo
+    ghostSvg += `
     <g transform="translate(${p.px}, ${p.py})">
-      <rect x="0" y="2" width="${p.pw}" height="${p.ph}" rx="8" fill="#07080C" opacity="0.65" />
-      <rect x="0" y="0" width="${p.pw}" height="${p.ph}" rx="8" fill="#171923" stroke="#2D3140" stroke-width="1" />
-      <rect x="1" y="1" width="${p.pw - 2}" height="1" fill="#FFFFFF" fill-opacity="0.08" />
-      <g transform="translate(9, 7) scale(0.66)">
-        <path d="${p.d}" fill="${p.color}" />
-      </g>
-      <text x="29" y="19.5" fill="#E4E4E7" font-size="11.5" font-weight="600" font-family="'Segoe UI', Ubuntu, sans-serif">${esc(p.label)}</text>
-    </g>`;
-    } else {
-      // Ghost home slot placeholder so user clearly sees where the roaming logo leaves & returns!
-      pillsSvg += `
-    <g transform="translate(${p.px}, ${p.py})">
-      <rect x="0" y="0" width="${p.pw}" height="${p.ph}" rx="8" fill="#101218" stroke="${p.color}" stroke-opacity="0.28" stroke-dasharray="3 3" stroke-width="1" />
+      <rect x="0" y="0" width="${p.pw}" height="${p.ph}" rx="8" fill="#101218" stroke="${p.color}" stroke-opacity="0.22" stroke-dasharray="3 3" stroke-width="1" />
     </g>`;
 
-      // Smooth closed-loop excursion path inside category box (starts at 0,0 -> cruises around -> returns cleanly to 0,0)
-      const minX = cat.x + 12 - p.px;
-      const maxX = cat.x + cat.w - p.pw - 12 - p.px;
-      const minY = cat.y + 36 - p.py;
-      const maxY = cat.y + cat.h - p.ph - 10 - p.py;
-      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const minX = cat.x + 10 - p.px;
+    const maxX = cat.x + cat.w - p.pw - 10 - p.px;
+    const minY = cat.y + 36 - p.py;
+    const maxY = cat.y + cat.h - p.ph - 8 - p.py;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-      const x1 = clamp(rMeta.dx * 0.65, minX, maxX);
-      const y1 = clamp(rMeta.dy, minY, maxY);
-      const x2 = clamp(rMeta.dx, minX, maxX);
-      const y2 = clamp(-rMeta.dy * 0.45, minY, maxY);
+    // Vary excursion direction so neighboring pills cruise smoothly across their box cleanly
+    const dirX = idx % 2 === 0 ? 1 : -1;
+    const dirY = (idx + ci) % 2 === 0 ? 1 : -1;
+    const spanX = Math.max(120, Math.min(260, cat.w * 0.45));
+    const targetX = clamp(dirX * spanX, minX, maxX);
+    const farX = Math.abs(targetX) < 55 ? clamp(-dirX * spanX, minX, maxX) : targetX;
+    const targetY = clamp(dirY * 46, minY, maxY);
+    const midY = Math.abs(targetY) < 16 ? clamp(-dirY * 42, minY, maxY) : targetY;
 
-      const pathStr = `M 0 0 C ${x1.toFixed(1)} 0, ${x1.toFixed(1)} ${y1.toFixed(1)}, ${x2.toFixed(1)} ${y1.toFixed(1)} C ${x2.toFixed(1)} ${y2.toFixed(1)}, ${(x1 * 0.3).toFixed(1)} ${y2.toFixed(1)}, 0 0`;
-      const pathId = `roam_${ci}_${idx}`;
-      const cx = (p.px + p.pw / 2).toFixed(1);
-      const cy = (p.py + p.ph / 2).toFixed(1);
+    const pathStr = `M 0 0 C ${(farX * 0.55).toFixed(1)} 0, ${(farX * 0.7).toFixed(1)} ${midY.toFixed(1)}, ${farX.toFixed(1)} ${midY.toFixed(1)} C ${farX.toFixed(1)} ${(-midY * 0.35).toFixed(1)}, ${(farX * 0.3).toFixed(1)} ${(-midY * 0.35).toFixed(1)}, 0 0`;
+    const pathId = `roam_${ci}_${idx}`;
+    const cx = (p.px + p.pw / 2).toFixed(1);
+    const cy = (p.py + p.ph / 2).toFixed(1);
+    const beginSec = (idx * stepDelay + ci * 0.35).toFixed(2);
+    const durStr = `${CYCLE_DUR}s`;
 
-      // Glowing trail path anchored at home center + animated light pulse tracing the path!
-      trailsSvg += `
+    // Trail & sparks only glow while this pill is roaming (0 -> 0.36 of cycle), invisible when parked (0.36 -> 1)
+    trailsSvg += `
     <g transform="translate(${cx}, ${cy})">
-      <path id="${pathId}" d="${pathStr}" fill="none" stroke="${p.color}" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="4 4" />
-      <!-- Chasing glowing trail head -->
-      <path d="${pathStr}" fill="none" stroke="${p.color}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="42 600" opacity="0.85" filter="url(#spGlow)">
-        <animate attributeName="stroke-dashoffset" from="42" to="-600" dur="${rMeta.dur}" begin="${rMeta.begin}" repeatCount="indefinite" />
+      <path id="${pathId}" d="${pathStr}" fill="none" stroke="none" />
+      <path d="${pathStr}" fill="none" stroke="${p.color}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="48 620" opacity="0" filter="url(#spGlow)">
+        <animate attributeName="stroke-dashoffset" values="48;-620;-620" keyTimes="0;0.36;1" dur="${durStr}" begin="${beginSec}s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.85;0.85;0;0" keyTimes="0;0.04;0.32;0.37;1" dur="${durStr}" begin="${beginSec}s" repeatCount="indefinite" />
       </path>
     </g>`;
 
-      // 3D Roaming Pill + trailing ghost spark orbs
-      roamerSvg += `
+    roamersSvg += `
     <g transform="translate(${p.px}, ${p.py})">
-      <!-- Trailing neon orb 2 -->
-      <circle cx="${p.pw / 2}" cy="${p.ph / 2}" r="3.5" fill="${p.color}" opacity="0.35" filter="url(#spGlow)">
-        <animateMotion dur="${rMeta.dur}" begin="${(parseFloat(rMeta.begin) + 0.18).toFixed(2)}s" repeatCount="indefinite">
+      <!-- Trailing orb 2 (only visible while moving) -->
+      <circle cx="${p.pw / 2}" cy="${p.ph / 2}" r="3.2" fill="${p.color}" opacity="0" filter="url(#spGlow)">
+        <animateMotion dur="${durStr}" begin="${beginSec}s" keyPoints="0;0;1;1" keyTimes="0;0.02;0.38;1" calcMode="linear" repeatCount="indefinite">
           <mpath href="#${pathId}" />
         </animateMotion>
+        <animate attributeName="opacity" values="0;0.45;0.45;0;0" keyTimes="0;0.05;0.34;0.39;1" dur="${durStr}" begin="${beginSec}s" repeatCount="indefinite" />
       </circle>
-      <!-- Trailing neon orb 1 -->
-      <circle cx="${p.pw / 2}" cy="${p.ph / 2}" r="5" fill="${p.color}" opacity="0.55" filter="url(#spGlow)">
-        <animateMotion dur="${rMeta.dur}" begin="${(parseFloat(rMeta.begin) + 0.09).toFixed(2)}s" repeatCount="indefinite">
+      <!-- Trailing orb 1 (only visible while moving) -->
+      <circle cx="${p.pw / 2}" cy="${p.ph / 2}" r="4.6" fill="${p.color}" opacity="0" filter="url(#spGlow)">
+        <animateMotion dur="${durStr}" begin="${beginSec}s" keyPoints="0;0;1;1" keyTimes="0;0.01;0.37;1" calcMode="linear" repeatCount="indefinite">
           <mpath href="#${pathId}" />
         </animateMotion>
+        <animate attributeName="opacity" values="0;0.65;0.65;0;0" keyTimes="0;0.04;0.33;0.38;1" dur="${durStr}" begin="${beginSec}s" repeatCount="indefinite" />
       </circle>
-      <!-- Actual 3D Floating Logo Pill roaming & returning home -->
+      <!-- Actual 3D Logo Pill: roams cleanly then rests parked at home! -->
       <g filter="url(#pill3D)">
-        <animateMotion dur="${rMeta.dur}" begin="${rMeta.begin}" repeatCount="indefinite">
+        <animateMotion dur="${durStr}" begin="${beginSec}s" keyPoints="0;1;1" keyTimes="0;0.36;1" calcMode="linear" repeatCount="indefinite">
           <mpath href="#${pathId}" />
         </animateMotion>
-        <rect x="0" y="2" width="${p.pw}" height="${p.ph}" rx="8" fill="#050609" opacity="0.85" />
-        <rect x="0" y="0" width="${p.pw}" height="${p.ph}" rx="8" fill="#1D202C" stroke="${p.color}" stroke-width="1.3" />
-        <rect x="1" y="1" width="${p.pw - 2}" height="1" fill="#FFFFFF" fill-opacity="0.16" />
+        <rect x="0" y="2" width="${p.pw}" height="${p.ph}" rx="8" fill="#050609" opacity="0.82" />
+        <rect x="0" y="0" width="${p.pw}" height="${p.ph}" rx="8" fill="#181B25" stroke="#2F3545" stroke-width="1.15">
+          <animate attributeName="stroke" values="${p.color};${p.color};#2F3545;#2F3545" keyTimes="0;0.36;0.40;1" dur="${durStr}" begin="${beginSec}s" repeatCount="indefinite" />
+        </rect>
+        <rect x="1" y="1" width="${p.pw - 2}" height="1" fill="#FFFFFF" fill-opacity="0.14" />
         <g transform="translate(9, 7) scale(0.66)">
           <path d="${p.d}" fill="${p.color}" />
         </g>
-        <text x="29" y="19.5" fill="#FAFAFA" font-size="11.5" font-weight="700" font-family="'Segoe UI', Ubuntu, sans-serif">${esc(p.label)}</text>
+        <text x="29" y="19.5" fill="#FAFAFA" font-size="11.5" font-weight="600" font-family="'Segoe UI', Ubuntu, sans-serif">${esc(p.label)}</text>
       </g>
     </g>`;
-    }
   });
 });
 
@@ -251,7 +221,7 @@ const outSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 428" wi
     <linearGradient id="outerSnake1" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
       <stop offset="55%" stop-color="#38BDF8" stop-opacity="1" />
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="1" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
     </linearGradient>
     <linearGradient id="outerSnake2" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#34D399" stop-opacity="0" />
@@ -267,7 +237,6 @@ const outSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 428" wi
     </filter>
   </defs>
 
-  <!-- Outer 3D Board Frame + Chasing Lights -->
   <rect x="2" y="2" width="916" height="424" rx="14" fill="url(#boardBg)" stroke="#27272A" stroke-width="1.3" />
   <rect x="2" y="2" width="916" height="424" rx="14" fill="none" stroke="url(#outerSnake1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="220 2440" filter="url(#spGlow)">
     <animate attributeName="stroke-dashoffset" from="0" to="-2660" dur="7s" repeatCount="indefinite" />
@@ -277,10 +246,10 @@ const outSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 428" wi
   </rect>
 
   ${boxesSvg}
+  ${ghostSvg}
   ${trailsSvg}
-  ${pillsSvg}
-  ${roamerSvg}
+  ${roamersSvg}
 </svg>`;
 
 fs.writeFileSync(outPath, outSvg, 'utf8');
-console.log(`Built stack-playground.svg (${(Buffer.byteLength(outSvg) / 1024).toFixed(1)} KB, icons=${iconMap.size})`);
+console.log(`Built stack-playground-v2.svg (${(Buffer.byteLength(outSvg) / 1024).toFixed(1)} KB, icons=${iconMap.size})`);
