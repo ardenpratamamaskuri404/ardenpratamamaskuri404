@@ -18,6 +18,7 @@ assets/
 │   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
+│   ├── stack-playground.svg                # 3D categorized stack board with roaming logos & neon trails
 │   ├── stats-card.svg                      # Live colorful 3D GitHub Stats card with chasing neon border lights
 │   ├── streak-card.svg                     # Live GitHub Streak card with dynamic fire & fixed flame ring
 │   ├── tech-marquee.svg                    # Dual-row scrolling brand-colored tech stack marquee + chasing lights

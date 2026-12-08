@@ -22,73 +22,32 @@
 
 <h2><img src="./assets/icons/user.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Me</h2>
 
-<table>
-  <tr>
-    <td width="58%" valign="top">
+I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia, focused on **Web &amp; Mobile Development**—building scalable applications, clean backend systems, and reliable digital products from end to end.
 
-<h3><img src="./assets/icons/code.svg" width="16" height="16" align="absmiddle" alt="" /> &nbsp;Software Engineer</h3>
-
-I'm **Arden Pratama Maskuri**, a **Software Engineer** focused on **Web &amp; Mobile Development**, building scalable applications and clean backend systems.
-
-I work across the full development lifecycle—from relational database modeling, RESTful APIs, and backend services to responsive web interfaces and cross-platform mobile apps. My recent work includes real-time web platforms, interactive map-based applications, and mobile apps showcased on **[ardenpratamamaskuri.my.id](https://ardenpratamamaskuri.my.id)**.
-
-> *"Great software engineering isn't just about writing clean code—it's about understanding the problem deeply, architecting the right solution, and maintaining quality in production."*
-
-</td>
-    <td width="42%" valign="top">
-
-<h3><img src="./assets/icons/target.svg" width="16" height="16" align="absmiddle" alt="" /> &nbsp;Engineering Focus</h3>
-
-- Full-stack web applications &amp; cross-platform mobile apps
-- Maintainable backend architecture &amp; RESTful API design
-- Relational data modeling &amp; real-time synchronization
-- Clean, tested, production-ready codebases
-
-<br />
-
-<div align="center">
-  <img src="./assets/components/quote-card.svg" alt="Quote — Arden Pratama Maskuri" width="100%" />
-</div>
-
-</td>
-  </tr>
-</table>
+- **Full-Cycle Engineering:** Relational database modeling, RESTful APIs, and maintainable backend services paired with responsive web interfaces and cross-platform mobile apps.
+- **Featured Work:** Real-time web platforms, interactive map-based applications, and production mobile apps showcased at **[ardenpratamamaskuri.my.id](https://ardenpratamamaskuri.my.id)**.
+- **Core Stack:** TypeScript, JavaScript, Go, PHP across React, Next.js, Vue.js, Astro, React Native (Expo), Flutter, Node.js, Express.js, Hono, Laravel, PostgreSQL, MySQL, Prisma, Supabase, and Docker.
 
 ---
 
 <h2><img src="./assets/icons/globe.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;About Denvora</h2>
 
-<table>
-  <tr>
-    <td width="54%" valign="top">
-      <a href="https://denvora.my.id">
-        <img src="./assets/brand/denvora-logo-dark-transparent.png" alt="Denvora — Turning Thoughts Into Technology" width="210" />
-      </a>
-      <br /><br />
-      <strong>Denvora</strong> (<em>Turning Thoughts Into Technology</em>) is an independent digital product studio and engineering brand focused on building tested, deployment-ready web and mobile software.
-      <br /><br />
-      <ul>
-        <li><strong>Websites &amp; Templates:</strong> Personal portfolios, SME landing pages, and company profiles built for speed and clean Git handover.</li>
-        <li><strong>Web &amp; Mobile Apps:</strong> Structured full-stack web systems and lightweight Android applications.</li>
-        <li><strong>Open-Source Tooling:</strong> MIT-licensed developer tools and engineering workflows.</li>
-      </ul>
-    </td>
-    <td width="46%" valign="top">
-      <strong>VORA Engineering Principles</strong>
-      <br /><br />
-      <ul>
-        <li><strong>Vision:</strong> Purpose-driven architecture planned cleanly from the start.</li>
-        <li><strong>Originality:</strong> Structured, authentic UI hierarchy without visual clutter.</li>
-        <li><strong>Reliability:</strong> Input validation, data consistency, and verified builds before release.</li>
-        <li><strong>Advancement:</strong> Modular codebases designed for long-term iteration.</li>
-      </ul>
-      <br />
-      <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/Website-denvora.my.id-14161D?style=flat-square&labelColor=09090B" alt="denvora.my.id" /></a>
-      &nbsp;
-      <a href="mailto:hellodenvora@gmail.com"><img src="https://img.shields.io/badge/Contact-hellodenvora%40gmail.com-14161D?style=flat-square&labelColor=09090B" alt="hellodenvora@gmail.com" /></a>
-    </td>
-  </tr>
-</table>
+<p>
+  <a href="https://denvora.my.id">
+    <img src="./assets/brand/denvora-logo-dark-transparent.png" alt="Denvora — Turning Thoughts Into Technology" width="200" />
+  </a>
+</p>
+
+**Denvora** (*Turning Thoughts Into Technology*) is my independent digital product studio and engineering brand focused on building tested, deployment-ready web and mobile software.
+
+- **What We Build:** Fast personal portfolios, SME landing pages, structured full-stack web systems, lightweight Android apps, and MIT-licensed developer tooling.
+- **VORA Principles:** **Vision** (purpose-driven architecture) &middot; **Originality** (clean UI hierarchy) &middot; **Reliability** (validated, tested builds) &middot; **Advancement** (modular codebases built to scale).
+
+<p>
+  <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/Website-denvora.my.id-14161D?style=flat-square&labelColor=09090B" alt="denvora.my.id" /></a>
+  &nbsp;
+  <a href="mailto:hellodenvora@gmail.com"><img src="https://img.shields.io/badge/Contact-hellodenvora%40gmail.com-14161D?style=flat-square&labelColor=09090B" alt="hellodenvora@gmail.com" /></a>
+</p>
 
 ---
 
@@ -100,64 +59,12 @@ I work across the full development lifecycle—from relational database modeling
 
 <br /><br />
 
-<details>
+<details open>
 <summary><strong>View Categorized Stack List</strong></summary>
 
 <br />
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Languages &amp; Core Web</strong><br /><br />
-      <img src="https://img.shields.io/badge/TypeScript-14161D?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/JavaScript-14161D?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
-      <img src="https://img.shields.io/badge/Go-14161D?style=for-the-badge&logo=go&logoColor=00ADD8" alt="Go" />
-      <img src="https://img.shields.io/badge/PHP-14161D?style=for-the-badge&logo=php&logoColor=8892BF" alt="PHP" />
-      <img src="https://img.shields.io/badge/HTML5-14161D?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
-      <img src="https://img.shields.io/badge/CSS3-14161D?style=for-the-badge&logo=css&logoColor=38BDF8" alt="CSS3" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Backend &amp; APIs</strong><br /><br />
-      <img src="https://img.shields.io/badge/Node.js-14161D?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js" />
-      <img src="https://img.shields.io/badge/Express.js-14161D?style=for-the-badge&logo=express&logoColor=FAFAFA" alt="Express.js" />
-      <img src="https://img.shields.io/badge/Hono-14161D?style=for-the-badge&logo=hono&logoColor=E36002" alt="Hono" />
-      <img src="https://img.shields.io/badge/Laravel-14161D?style=for-the-badge&logo=laravel&logoColor=FF2D20" alt="Laravel" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <strong>Frontend &amp; Mobile</strong><br /><br />
-      <img src="https://img.shields.io/badge/React-14161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-      <img src="https://img.shields.io/badge/Next.js-14161D?style=for-the-badge&logo=nextdotjs&logoColor=FAFAFA" alt="Next.js" />
-      <img src="https://img.shields.io/badge/Vue.js-14161D?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Vue.js" />
-      <img src="https://img.shields.io/badge/Astro-14161D?style=for-the-badge&logo=astro&logoColor=FF5D01" alt="Astro" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-14161D?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
-      <img src="https://img.shields.io/badge/React_Native-14161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
-      <img src="https://img.shields.io/badge/Expo-14161D?style=for-the-badge&logo=expo&logoColor=A78BFA" alt="Expo" />
-      <img src="https://img.shields.io/badge/Flutter-14161D?style=for-the-badge&logo=flutter&logoColor=54C5F8" alt="Flutter" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Databases &amp; ORMs</strong><br /><br />
-      <img src="https://img.shields.io/badge/PostgreSQL-14161D?style=for-the-badge&logo=postgresql&logoColor=60A5FA" alt="PostgreSQL" />
-      <img src="https://img.shields.io/badge/MySQL-14161D?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL" />
-      <img src="https://img.shields.io/badge/Prisma-14161D?style=for-the-badge&logo=prisma&logoColor=38BDF8" alt="Prisma" />
-      <img src="https://img.shields.io/badge/Supabase-14161D?style=for-the-badge&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Cloud, Hosting &amp; Dev Tools</strong><br /><br />
-      <img src="https://img.shields.io/badge/Vercel-14161D?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Vercel" />
-      <img src="https://img.shields.io/badge/Netlify-14161D?style=for-the-badge&logo=netlify&logoColor=00C7B7" alt="Netlify" />
-      <img src="https://img.shields.io/badge/Cloudflare-14161D?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare" />
-      <img src="https://img.shields.io/badge/Docker-14161D?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
-      <img src="https://img.shields.io/badge/Git-14161D?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
-      <img src="https://img.shields.io/badge/GitHub-14161D?style=for-the-badge&logo=github&logoColor=FAFAFA" alt="GitHub" />
-      <img src="https://img.shields.io/badge/Figma-14161D?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="Figma" />
-      <img src="https://img.shields.io/badge/VS_Code-14161D?style=for-the-badge&logo=vscodium&logoColor=007ACC" alt="VS Code" />
-    </td>
-  </tr>
-</table>
+<img src="./assets/components/stack-playground.svg" alt="Interactive 3D Categorized Tech Stack" width="100%" />
 
 </details>
 
