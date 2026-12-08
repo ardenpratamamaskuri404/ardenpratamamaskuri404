@@ -188,27 +188,30 @@ I work across the full development lifecycle—from relational database modeling
 
 <h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Arcade Contribution Graphs</h2>
 
-<div align="center">
-
-<p align="left"><strong>Galaga</strong> &mdash; Fighter ship clearing live GitHub contribution waves</p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph.svg" />
-  <img alt="Galaga Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" width="100%" />
-</picture>
-
-<br /><br />
-
-<p align="left"><strong>Bomberman</strong> &mdash; Automated arena blasting live GitHub commit blocks</p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph.svg" />
-  <img alt="Bomberman Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" width="100%" />
-</picture>
-
-</div>
+<table>
+  <tr>
+    <td>
+      <strong>Galaga Preview</strong> &nbsp;&middot;&nbsp; <sub>Fighter ship clearing live GitHub contribution waves</sub>
+      <br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph.svg" />
+        <img alt="Galaga Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" width="100%" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <strong>Bomberman Preview</strong> &nbsp;&middot;&nbsp; <sub>Automated arena blasting live GitHub commit blocks</sub>
+      <br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph.svg" />
+        <img alt="Bomberman Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" width="100%" />
+      </picture>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./assets/components/footer-wave.svg" alt="Animated Monochrome Footer Wave" width="100%" />
