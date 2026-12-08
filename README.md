@@ -20,6 +20,10 @@
   <a href="mailto:pratamaardenm24@gmail.com"><img src="https://img.shields.io/badge/Email-18181B?style=for-the-badge&logo=gmail&logoColor=FAFAFA" alt="Email" /></a>
 </p>
 
+<br />
+
+<img src="./assets/components/terminal-typing.svg" alt="Building digital experiences through code..." width="540" />
+
 </div>
 
 ---
@@ -177,24 +181,32 @@ I work across the full development lifecycle—from relational database modeling
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=ardenpratamamaskuri404&langs_count=5&card_width=916&count_private=true&cache_seconds=1800&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&border_color=27272A&border_radius=8" alt="Most Used Languages" width="100%" />
-</p>
-
-<p align="center">
   <img src="./assets/components/contrib-3d-octocat.svg" alt="3D Contribution Activity" width="100%" />
 </p>
 
 ---
 
-<h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Contribution Snake</h2>
+<h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Arcade Contribution Graphs</h2>
 
 <div align="center">
 
-<img src="./assets/components/terminal-typing.svg" alt="Building digital experiences through code..." width="540" />
+<p align="left"><strong>Galaga</strong> &mdash; Fighter ship clearing live GitHub contribution waves</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph.svg" />
+  <img alt="Galaga Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/galaga-contribution-graph-dark.svg" width="100%" />
+</picture>
 
 <br /><br />
 
-<img src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake" width="100%" />
+<p align="left"><strong>Bomberman</strong> &mdash; Automated arena blasting live GitHub commit blocks</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph.svg" />
+  <img alt="Bomberman Contribution Graph" src="https://raw.githubusercontent.com/ardenpratamamaskuri404/ardenpratamamaskuri404/output/bomberman-contribution-graph-dark.svg" width="100%" />
+</picture>
 
 </div>
 
