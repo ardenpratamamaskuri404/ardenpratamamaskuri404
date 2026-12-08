@@ -13,7 +13,8 @@ assets/
 │   ├── denvora-mark-dark.png               # Official Denvora "D" mark (dark mode)
 │   └── denvora-mark-light.png              # Official Denvora "D" mark (light mode)
 ├── banners/
-│   └── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
+│   ├── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
+│   └── profile-hero.svg                    # Compact top hero banner with GitHub avatar & social links
 ├── components/
 │   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
