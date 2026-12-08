@@ -121,7 +121,7 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
 
 <h2><img src="./assets/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;Arcade Contribution Graphs</h2>
 
-<p><strong>Galaga Preview</strong> &nbsp;&middot;&nbsp; <sub>Fighter ship clearing live GitHub contribution waves</sub></p>
+<p><strong>Galaga</strong></p>
 
 <p align="center">
   <picture>
@@ -131,7 +131,7 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
   </picture>
 </p>
 
-<p><strong>Bomberman Preview</strong> &nbsp;&middot;&nbsp; <sub>Automated arena blasting live GitHub commit blocks</sub></p>
+<p><strong>Bomberman</strong></p>
 
 <p align="center">
   <picture>
