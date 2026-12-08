@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="245" viewBox="0 0 450 245">
+  <defs>
+    <linearGradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191922" />
+      <stop offset="55%" stop-color="#141419" />
+      <stop offset="100%" stop-color="#0F1015" />
+    </linearGradient>
+    <linearGradient id="skSnake1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="1" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="skSnake2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0" />
+      <stop offset="55%" stop-color="#FB923C" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="1" />
+    </linearGradient>
+    <filter id="skGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="skRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+    <radialGradient id="skFireAura" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.38" />
+      <stop offset="65%" stop-color="#EF4444" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#141419" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="url(#skBg)" stroke="#27272A" stroke-width="1.3" />
+  <rect x="4" y="4" width="442" height="237" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#skSnake1)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#skGlow)">
+    <animate attributeName="stroke-dashoffset" from="0" to="-1345" dur="4.4s" repeatCount="indefinite" />
+  </rect>
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#skSnake2)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#skGlow)">
+    <animate attributeName="stroke-dashoffset" from="-672.5" to="-2017.5" dur="4.4s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Subtle column dividers -->
+  <line x1="152" y1="42" x2="152" y2="204" stroke="#27272A" stroke-width="1" />
+  <line x1="298" y1="42" x2="298" y2="204" stroke="#27272A" stroke-width="1" />
+
+  <!-- Column 1: Total Contributions -->
+  <g transform="translate(79, 108)">
+    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">1,102</text>
+    <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Total Contributions</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Aug 25, 2024 - Present</text>
+  </g>
+
+  <!-- Column 2: Current Streak (Open-top Fire Ring + Clean Animated Flame) -->
+  <g transform="translate(225, 102)">
+    <circle cx="0" cy="-2" r="50" fill="url(#skFireAura)" />
+    <!-- Open-top ring (r=42 -> circumference=263.9; 218 visible + 46 gap cleanly centered at top) -->
+    <circle cx="0" cy="0" r="42" fill="#121318" stroke="#27272A" stroke-width="4.5" stroke-dasharray="218 46" transform="rotate(-58.6)" />
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#skRingGrad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="218 46" transform="rotate(-58.6)" filter="url(#skGlow)" />
+
+    <!-- Clean dark seat so flame never collides with ring -->
+    <circle cx="0" cy="-42" r="15" fill="#141419" />
+
+    <!-- Dynamic rising embers scaled by current streak -->
+    <g transform="translate(0, -48)">
+      <circle cx="-10.4" cy="0" r="1.8" fill="#FDE047" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.30s" begin="0.00s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.30s" begin="0.00s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-5.2" cy="0" r="1.3" fill="#FB923C" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.65s" begin="0.24s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.65s" begin="0.24s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="1.8" fill="#EF4444" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="2.00s" begin="0.48s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="2.00s" begin="0.48s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="5.2" cy="0" r="1.3" fill="#FDE047" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.30s" begin="0.72s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.30s" begin="0.72s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="10.4" cy="0" r="1.8" fill="#FB923C" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.65s" begin="0.96s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.65s" begin="0.96s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-10.4" cy="0" r="1.3" fill="#EF4444" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="2.00s" begin="1.20s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="2.00s" begin="1.20s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-5.2" cy="0" r="1.8" fill="#FDE047" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.30s" begin="1.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.30s" begin="1.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="0" cy="0" r="1.3" fill="#FB923C" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="1.65s" begin="1.68s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="1.65s" begin="1.68s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Multi-layer flickering 3D Flame cleanly inside top gap -->
+    <g transform="translate(0, -42) scale(1.056)">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.06 1.12; 0.96 0.98; 1.04 1.08; 1 1" dur="1.3s" repeatCount="indefinite" />
+        <!-- Outer Crimson Flame -->
+        <path d="M0 -13 C4 -8, 9 -3, 9 3 C9 8.5, 5 12, 0 12 C-5 12, -9 8.5, -9 3 C-9 -3, -4 -7, -1 -11 C-0.5 -12, 0 -13, 0 -13 Z" fill="#EF4444" />
+        <!-- Mid Orange Flame -->
+        <path d="M0 -8.5 C3 -4.5, 6.2 -1, 6.2 3.5 C6.2 7, 3.5 10, 0 10 C-3.5 10, -6.2 7, -6.2 3.5 C-6.2 -1, -2.5 -4.5, 0 -8.5 Z" fill="#F97316" />
+        <!-- Inner Bright Gold Core -->
+        <path d="M0 -3 C2 0, 3.2 2, 3.2 4.8 C3.2 7, 1.8 8.5, 0 8.5 C-1.8 8.5, -3.2 7, -3.2 4.8 C-3.2 2, -1.5 0, 0 -3 Z" fill="#FDE047" />
+      </g>
+    </g>
+
+    <text x="0" y="10" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">7</text>
+    <text x="0" y="66" text-anchor="middle" fill="#FB923C" font-size="13.5" font-weight="700" font-family="'Segoe UI', Ubuntu, Sans-Serif">Current Streak</text>
+    <text x="0" y="90" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2 - Dec 8</text>
+  </g>
+
+  <!-- Column 3: Longest Streak -->
+  <g transform="translate(371, 108)">
+    <text x="0" y="0" text-anchor="middle" fill="#34D399" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">7</text>
+    <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Longest Streak</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Nov 13 - Nov 19</text>
+  </g>
+</svg>

@@ -117,52 +117,52 @@ I work across the full development lifecycle—from relational database modeling
   <tr>
     <td align="center" width="50%">
       <strong>Languages &amp; Core Web</strong><br /><br />
-      <img src="https://img.shields.io/badge/TypeScript-14161D?style=for-the-badge&logo=typescript&logoColor=E4E4E7" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/JavaScript-14161D?style=for-the-badge&logo=javascript&logoColor=E4E4E7" alt="JavaScript" />
-      <img src="https://img.shields.io/badge/Go-14161D?style=for-the-badge&logo=go&logoColor=E4E4E7" alt="Go" />
-      <img src="https://img.shields.io/badge/PHP-14161D?style=for-the-badge&logo=php&logoColor=E4E4E7" alt="PHP" />
-      <img src="https://img.shields.io/badge/HTML5-14161D?style=for-the-badge&logo=html5&logoColor=E4E4E7" alt="HTML5" />
-      <img src="https://img.shields.io/badge/CSS3-14161D?style=for-the-badge&logo=css&logoColor=E4E4E7" alt="CSS3" />
+      <img src="https://img.shields.io/badge/TypeScript-14161D?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+      <img src="https://img.shields.io/badge/JavaScript-14161D?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+      <img src="https://img.shields.io/badge/Go-14161D?style=for-the-badge&logo=go&logoColor=00ADD8" alt="Go" />
+      <img src="https://img.shields.io/badge/PHP-14161D?style=for-the-badge&logo=php&logoColor=8892BF" alt="PHP" />
+      <img src="https://img.shields.io/badge/HTML5-14161D?style=for-the-badge&logo=html5&logoColor=E34F26" alt="HTML5" />
+      <img src="https://img.shields.io/badge/CSS3-14161D?style=for-the-badge&logo=css&logoColor=38BDF8" alt="CSS3" />
     </td>
     <td align="center" width="50%">
       <strong>Backend &amp; APIs</strong><br /><br />
-      <img src="https://img.shields.io/badge/Node.js-14161D?style=for-the-badge&logo=nodedotjs&logoColor=E4E4E7" alt="Node.js" />
-      <img src="https://img.shields.io/badge/Express.js-14161D?style=for-the-badge&logo=express&logoColor=E4E4E7" alt="Express.js" />
-      <img src="https://img.shields.io/badge/Hono-14161D?style=for-the-badge&logo=hono&logoColor=E4E4E7" alt="Hono" />
-      <img src="https://img.shields.io/badge/Laravel-14161D?style=for-the-badge&logo=laravel&logoColor=E4E4E7" alt="Laravel" />
+      <img src="https://img.shields.io/badge/Node.js-14161D?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js" />
+      <img src="https://img.shields.io/badge/Express.js-14161D?style=for-the-badge&logo=express&logoColor=FAFAFA" alt="Express.js" />
+      <img src="https://img.shields.io/badge/Hono-14161D?style=for-the-badge&logo=hono&logoColor=E36002" alt="Hono" />
+      <img src="https://img.shields.io/badge/Laravel-14161D?style=for-the-badge&logo=laravel&logoColor=FF2D20" alt="Laravel" />
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
       <strong>Frontend &amp; Mobile</strong><br /><br />
-      <img src="https://img.shields.io/badge/React-14161D?style=for-the-badge&logo=react&logoColor=E4E4E7" alt="React" />
-      <img src="https://img.shields.io/badge/Next.js-14161D?style=for-the-badge&logo=nextdotjs&logoColor=E4E4E7" alt="Next.js" />
-      <img src="https://img.shields.io/badge/Vue.js-14161D?style=for-the-badge&logo=vuedotjs&logoColor=E4E4E7" alt="Vue.js" />
-      <img src="https://img.shields.io/badge/Astro-14161D?style=for-the-badge&logo=astro&logoColor=E4E4E7" alt="Astro" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-14161D?style=for-the-badge&logo=tailwindcss&logoColor=E4E4E7" alt="Tailwind CSS" />
-      <img src="https://img.shields.io/badge/React_Native-14161D?style=for-the-badge&logo=react&logoColor=E4E4E7" alt="React Native" />
-      <img src="https://img.shields.io/badge/Expo-14161D?style=for-the-badge&logo=expo&logoColor=E4E4E7" alt="Expo" />
-      <img src="https://img.shields.io/badge/Flutter-14161D?style=for-the-badge&logo=flutter&logoColor=E4E4E7" alt="Flutter" />
+      <img src="https://img.shields.io/badge/React-14161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+      <img src="https://img.shields.io/badge/Next.js-14161D?style=for-the-badge&logo=nextdotjs&logoColor=FAFAFA" alt="Next.js" />
+      <img src="https://img.shields.io/badge/Vue.js-14161D?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Vue.js" />
+      <img src="https://img.shields.io/badge/Astro-14161D?style=for-the-badge&logo=astro&logoColor=FF5D01" alt="Astro" />
+      <img src="https://img.shields.io/badge/Tailwind_CSS-14161D?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
+      <img src="https://img.shields.io/badge/React_Native-14161D?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
+      <img src="https://img.shields.io/badge/Expo-14161D?style=for-the-badge&logo=expo&logoColor=A78BFA" alt="Expo" />
+      <img src="https://img.shields.io/badge/Flutter-14161D?style=for-the-badge&logo=flutter&logoColor=54C5F8" alt="Flutter" />
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <strong>Databases &amp; ORMs</strong><br /><br />
-      <img src="https://img.shields.io/badge/PostgreSQL-14161D?style=for-the-badge&logo=postgresql&logoColor=E4E4E7" alt="PostgreSQL" />
-      <img src="https://img.shields.io/badge/MySQL-14161D?style=for-the-badge&logo=mysql&logoColor=E4E4E7" alt="MySQL" />
-      <img src="https://img.shields.io/badge/Prisma-14161D?style=for-the-badge&logo=prisma&logoColor=E4E4E7" alt="Prisma" />
-      <img src="https://img.shields.io/badge/Supabase-14161D?style=for-the-badge&logo=supabase&logoColor=E4E4E7" alt="Supabase" />
+      <img src="https://img.shields.io/badge/PostgreSQL-14161D?style=for-the-badge&logo=postgresql&logoColor=60A5FA" alt="PostgreSQL" />
+      <img src="https://img.shields.io/badge/MySQL-14161D?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL" />
+      <img src="https://img.shields.io/badge/Prisma-14161D?style=for-the-badge&logo=prisma&logoColor=38BDF8" alt="Prisma" />
+      <img src="https://img.shields.io/badge/Supabase-14161D?style=for-the-badge&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
     </td>
     <td align="center" width="50%">
       <strong>Cloud, Hosting &amp; Dev Tools</strong><br /><br />
-      <img src="https://img.shields.io/badge/Vercel-14161D?style=for-the-badge&logo=vercel&logoColor=E4E4E7" alt="Vercel" />
-      <img src="https://img.shields.io/badge/Netlify-14161D?style=for-the-badge&logo=netlify&logoColor=E4E4E7" alt="Netlify" />
-      <img src="https://img.shields.io/badge/Cloudflare-14161D?style=for-the-badge&logo=cloudflare&logoColor=E4E4E7" alt="Cloudflare" />
-      <img src="https://img.shields.io/badge/Docker-14161D?style=for-the-badge&logo=docker&logoColor=E4E4E7" alt="Docker" />
-      <img src="https://img.shields.io/badge/Git-14161D?style=for-the-badge&logo=git&logoColor=E4E4E7" alt="Git" />
-      <img src="https://img.shields.io/badge/GitHub-14161D?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub" />
-      <img src="https://img.shields.io/badge/Figma-14161D?style=for-the-badge&logo=figma&logoColor=E4E4E7" alt="Figma" />
-      <img src="https://img.shields.io/badge/VS_Code-14161D?style=for-the-badge&logo=vscodium&logoColor=E4E4E7" alt="VS Code" />
+      <img src="https://img.shields.io/badge/Vercel-14161D?style=for-the-badge&logo=vercel&logoColor=FAFAFA" alt="Vercel" />
+      <img src="https://img.shields.io/badge/Netlify-14161D?style=for-the-badge&logo=netlify&logoColor=00C7B7" alt="Netlify" />
+      <img src="https://img.shields.io/badge/Cloudflare-14161D?style=for-the-badge&logo=cloudflare&logoColor=F38020" alt="Cloudflare" />
+      <img src="https://img.shields.io/badge/Docker-14161D?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
+      <img src="https://img.shields.io/badge/Git-14161D?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" />
+      <img src="https://img.shields.io/badge/GitHub-14161D?style=for-the-badge&logo=github&logoColor=FAFAFA" alt="GitHub" />
+      <img src="https://img.shields.io/badge/Figma-14161D?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="Figma" />
+      <img src="https://img.shields.io/badge/VS_Code-14161D?style=for-the-badge&logo=vscodium&logoColor=007ACC" alt="VS Code" />
     </td>
   </tr>
 </table>
@@ -176,8 +176,8 @@ I work across the full development lifecycle—from relational database modeling
 <h2><img src="./assets/icons/github.svg" width="18" height="18" align="absmiddle" alt="" /> &nbsp;GitHub Stats &amp; Activity</h2>
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&card_width=450&cache_seconds=1800&bg_color=151515&title_color=FAFAFA&text_color=A1A1AA&icon_color=D4D4D8&border_color=27272A&border_radius=8" alt="Arden's GitHub Stats" width="49.4%" />
-  <img src="https://streak-stats.demolab.com/?user=ardenpratamamaskuri404&card_width=450&card_height=245&background=151515&border=27272A&border_radius=8&stroke=27272A&ring=E4E4E7&fire=E4E4E7&currStreakNum=FAFAFA&sideNums=E4E4E7&currStreakLabel=A1A1AA&sideLabels=A1A1AA&dates=71717A" alt="Arden's GitHub Streak" width="49.4%" />
+  <img src="./assets/components/stats-card.svg" alt="Arden's GitHub Stats" width="49.4%" />
+  <img src="./assets/components/streak-card.svg" alt="Arden's GitHub Streak" width="49.4%" />
 </p>
 
 <p align="center">

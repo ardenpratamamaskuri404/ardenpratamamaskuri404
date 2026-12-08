@@ -1,0 +1,277 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const STATS_URL =
+  'https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&cache_seconds=1800';
+const STREAK_URL = 'https://streak-stats.demolab.com/?user=ardenpratamamaskuri404';
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+async function fetchStatsData() {
+  const res = await fetch(STATS_URL);
+  const svg = await res.text();
+  if (!res.ok || svg.includes('Something went wrong')) {
+    throw new Error(`Stats fetch failed: ${res.status}`);
+  }
+  const texts = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1].trim());
+  const valAfter = (prefix, fallback = '0') => {
+    const idx = texts.findIndex((t) => t.startsWith(prefix));
+    return idx >= 0 && idx + 1 < texts.length ? texts[idx + 1] : fallback;
+  };
+  const rank = texts.find((t) => /^[A-S][+-]?$/.test(t)) || 'B';
+  return {
+    title: texts[0] || "Arden Pratama Maskuri's GitHub Stats",
+    rank,
+    stars: valAfter('Total Stars Earned'),
+    commits: valAfter('Total Commits'),
+    prs: valAfter('Total PRs:'),
+    prsMerged: valAfter('Total PRs Merged'),
+    mergedPct: valAfter('Merged PRs Percentage'),
+    issues: valAfter('Total Issues'),
+    contributed: valAfter('Contributed to'),
+  };
+}
+
+async function fetchStreakData() {
+  const res = await fetch(STREAK_URL);
+  const svg = await res.text();
+  if (!res.ok) throw new Error(`Streak fetch failed: ${res.status}`);
+  const texts = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1].trim());
+  // demolab order: [totalNum, 'Total Contributions', totalDate, 'Current Streak', currDate, currNum, longestNum, 'Longest Streak', longestDate]
+  const totalIdx = texts.indexOf('Total Contributions');
+  const currIdx = texts.indexOf('Current Streak');
+  const longIdx = texts.indexOf('Longest Streak');
+  return {
+    total: totalIdx > 0 ? texts[totalIdx - 1] : '0',
+    totalDate: totalIdx >= 0 ? texts[totalIdx + 1] : '',
+    current: currIdx >= 0 ? texts[currIdx + 2] : '0',
+    currentDate: currIdx >= 0 ? texts[currIdx + 1] : '',
+    longest: longIdx > 0 ? texts[longIdx - 1] : '0',
+    longestDate: longIdx >= 0 ? texts[longIdx + 1] : '',
+  };
+}
+
+function chasingSnakesDefsAndBorders(idPrefix) {
+  // Perimeter for 444x239 rx=12 is ~1345
+  return {
+    defs: `
+    <linearGradient id="${idPrefix}Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191922" />
+      <stop offset="55%" stop-color="#141419" />
+      <stop offset="100%" stop-color="#0F1015" />
+    </linearGradient>
+    <linearGradient id="${idPrefix}Snake1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="1" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="${idPrefix}Snake2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0" />
+      <stop offset="55%" stop-color="#FB923C" stop-opacity="1" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="1" />
+    </linearGradient>
+    <filter id="${idPrefix}Glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>`,
+    frame: `
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="url(#${idPrefix}Bg)" stroke="#27272A" stroke-width="1.3" />
+  <rect x="4" y="4" width="442" height="237" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#${idPrefix}Snake1)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#${idPrefix}Glow)">
+    <animate attributeName="stroke-dashoffset" from="0" to="-1345" dur="4.4s" repeatCount="indefinite" />
+  </rect>
+  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#${idPrefix}Snake2)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#${idPrefix}Glow)">
+    <animate attributeName="stroke-dashoffset" from="-672.5" to="-2017.5" dur="4.4s" repeatCount="indefinite" />
+  </rect>`,
+  };
+}
+
+function buildStatsSvg(d) {
+  const { defs, frame } = chasingSnakesDefsAndBorders('st');
+  const rows = [
+    {
+      label: 'Total Stars Earned:',
+      val: d.stars,
+      color: '#FACC15',
+      icon: '<path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>',
+    },
+    {
+      label: 'Total Commits (last year):',
+      val: d.commits,
+      color: '#38BDF8',
+      icon: '<path d="M1.643 3.143.427 1.927A.25.25 0 0 0 0 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 0 0 .177-.427L2.715 4.215a6.5 6.5 0 1 1-1.18 4.458.75.75 0 1 0-1.493.154 8.001 8.001 0 1 0 1.6-5.684ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"/>',
+    },
+    {
+      label: 'Total PRs:',
+      val: d.prs,
+      color: '#34D399',
+      icon: '<path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>',
+    },
+    {
+      label: 'Total PRs Merged:',
+      val: d.prsMerged,
+      color: '#A78BFA',
+      icon: '<path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/>',
+    },
+    {
+      label: 'Merged PRs Percentage:',
+      val: d.mergedPct,
+      color: '#22D3EE',
+      icon: '<path d="M13.442 2.558a.625.625 0 0 1 0 .884l-10 10a.625.625 0 1 1-.884-.884l10-10a.625.625 0 0 1 .884 0ZM4.5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm7 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>',
+    },
+    {
+      label: 'Total Issues:',
+      val: d.issues,
+      color: '#FB7185',
+      icon: '<path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/>',
+    },
+    {
+      label: 'Contributed to (last year):',
+      val: d.contributed,
+      color: '#FBBF24',
+      icon: '<path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>',
+    },
+  ];
+
+  const rowsSvg = rows
+    .map((r, i) => {
+      const y = 66 + i * 24;
+      return `
+  <g transform="translate(26, ${y})">
+    <g transform="translate(0, -12)" fill="${r.color}">${r.icon}</g>
+    <text x="24" y="0" fill="#A1A1AA" font-size="12.5" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(r.label)}</text>
+    <text x="200" y="0" fill="#FAFAFA" font-size="12.5" font-weight="700" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(r.val)}</text>
+  </g>`;
+    })
+    .join('');
+
+  // Circumference r=41 -> 257.6
+  const dash = d.rank.startsWith('A') ? 215 : d.rank.startsWith('S') ? 240 : 178;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="245" viewBox="0 0 450 245">
+  <defs>${defs}
+    <linearGradient id="stTitleBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="stRankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+  </defs>
+  ${frame}
+  <text x="26" y="34" fill="#FAFAFA" font-size="15.5" font-weight="700" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.title)}</text>
+  <rect x="26" y="42" width="180" height="2" rx="1" fill="url(#stTitleBar)" />
+  ${rowsSvg}
+  <!-- 3D Glowing Rank Gauge -->
+  <g transform="translate(366, 134)">
+    <circle cx="0" cy="4" r="45" fill="#09090D" opacity="0.7" />
+    <circle cx="0" cy="0" r="41" fill="#111218" stroke="#27272A" stroke-width="6" />
+    <circle cx="0" cy="0" r="41" fill="none" stroke="url(#stRankGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${dash} 260" transform="rotate(-90)" filter="url(#stGlow)">
+      <animateTransform attributeName="transform" type="rotate" values="-90;270" dur="14s" repeatCount="indefinite" />
+    </circle>
+    <text x="0" y="9" text-anchor="middle" fill="#FAFAFA" font-size="26" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.rank)}</text>
+  </g>
+</svg>`;
+}
+
+function buildStreakSvg(d) {
+  const { defs, frame } = chasingSnakesDefsAndBorders('sk');
+  const streakNum = Math.max(0, parseInt(String(d.current).replace(/,/g, ''), 10) || 0);
+  // Flame embers scale dynamically with streak count (4 to 10 particles)
+  const sparkCount = Math.min(10, Math.max(4, streakNum + 1));
+  const sparks = Array.from({ length: sparkCount }, (_, i) => {
+    const dx = ((i % 5) - 2) * 5.2;
+    const dur = (1.3 + (i % 3) * 0.35).toFixed(2);
+    const begin = (i * 0.24).toFixed(2);
+    const col = i % 3 === 0 ? '#FDE047' : i % 3 === 1 ? '#FB923C' : '#EF4444';
+    return `<circle cx="${dx}" cy="0" r="${i % 2 === 0 ? 1.8 : 1.3}" fill="${col}" opacity="0">
+        <animate attributeName="cy" values="2;-18;-30" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0" keyTimes="0;0.35;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" />
+      </circle>`;
+  }).join('\n      ');
+
+  // Scale flame slightly by streak (1.0x up to 1.25x for big streaks)
+  const flameScale = Math.min(1.25, 1 + Math.min(streakNum, 30) * 0.008).toFixed(3);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="245" viewBox="0 0 450 245">
+  <defs>${defs}
+    <linearGradient id="skRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+    <radialGradient id="skFireAura" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.38" />
+      <stop offset="65%" stop-color="#EF4444" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#141419" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  ${frame}
+
+  <!-- Subtle column dividers -->
+  <line x1="152" y1="42" x2="152" y2="204" stroke="#27272A" stroke-width="1" />
+  <line x1="298" y1="42" x2="298" y2="204" stroke="#27272A" stroke-width="1" />
+
+  <!-- Column 1: Total Contributions -->
+  <g transform="translate(79, 108)">
+    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.total)}</text>
+    <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Total Contributions</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.totalDate)}</text>
+  </g>
+
+  <!-- Column 2: Current Streak (Open-top Fire Ring + Clean Animated Flame) -->
+  <g transform="translate(225, 102)">
+    <circle cx="0" cy="-2" r="50" fill="url(#skFireAura)" />
+    <!-- Open-top ring (r=42 -> circumference=263.9; 218 visible + 46 gap cleanly centered at top) -->
+    <circle cx="0" cy="0" r="42" fill="#121318" stroke="#27272A" stroke-width="4.5" stroke-dasharray="218 46" transform="rotate(-58.6)" />
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#skRingGrad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="218 46" transform="rotate(-58.6)" filter="url(#skGlow)" />
+
+    <!-- Clean dark seat so flame never collides with ring -->
+    <circle cx="0" cy="-42" r="15" fill="#141419" />
+
+    <!-- Dynamic rising embers scaled by current streak -->
+    <g transform="translate(0, -48)">
+      ${sparks}
+    </g>
+
+    <!-- Multi-layer flickering 3D Flame cleanly inside top gap -->
+    <g transform="translate(0, -42) scale(${flameScale})">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.06 1.12; 0.96 0.98; 1.04 1.08; 1 1" dur="1.3s" repeatCount="indefinite" />
+        <!-- Outer Crimson Flame -->
+        <path d="M0 -13 C4 -8, 9 -3, 9 3 C9 8.5, 5 12, 0 12 C-5 12, -9 8.5, -9 3 C-9 -3, -4 -7, -1 -11 C-0.5 -12, 0 -13, 0 -13 Z" fill="#EF4444" />
+        <!-- Mid Orange Flame -->
+        <path d="M0 -8.5 C3 -4.5, 6.2 -1, 6.2 3.5 C6.2 7, 3.5 10, 0 10 C-3.5 10, -6.2 7, -6.2 3.5 C-6.2 -1, -2.5 -4.5, 0 -8.5 Z" fill="#F97316" />
+        <!-- Inner Bright Gold Core -->
+        <path d="M0 -3 C2 0, 3.2 2, 3.2 4.8 C3.2 7, 1.8 8.5, 0 8.5 C-1.8 8.5, -3.2 7, -3.2 4.8 C-3.2 2, -1.5 0, 0 -3 Z" fill="#FDE047" />
+      </g>
+    </g>
+
+    <text x="0" y="10" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.current)}</text>
+    <text x="0" y="66" text-anchor="middle" fill="#FB923C" font-size="13.5" font-weight="700" font-family="'Segoe UI', Ubuntu, Sans-Serif">Current Streak</text>
+    <text x="0" y="90" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.currentDate)}</text>
+  </g>
+
+  <!-- Column 3: Longest Streak -->
+  <g transform="translate(371, 108)">
+    <text x="0" y="0" text-anchor="middle" fill="#34D399" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.longest)}</text>
+    <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Longest Streak</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">${esc(d.longestDate)}</text>
+  </g>
+</svg>`;
+}
+
+const [stats, streak] = await Promise.all([fetchStatsData(), fetchStreakData()]);
+const outDir = path.resolve('assets/components');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'stats-card.svg'), buildStatsSvg(stats), 'utf8');
+fs.writeFileSync(path.join(outDir, 'streak-card.svg'), buildStreakSvg(streak), 'utf8');
+console.log('Generated stats-card.svg & streak-card.svg with live data:', { stats, streak });
