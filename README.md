@@ -1,8 +1,18 @@
 <div align="center">
 
-<a href="https://ardenpratamamaskuri.my.id">
-  <img src="./assets/banners/profile-hero.svg" alt="Arden Pratama Maskuri — Software Engineer, Web & Mobile Developer" width="100%" />
-</a>
+<img src="./assets/banners/profile-hero.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
+
+<br /><br />
+
+<p>
+  <a href="https://github.com/ardenpratamamaskuri404"><img src="https://img.shields.io/badge/GitHub-10B981?style=for-the-badge&logo=github&logoColor=052E16" alt="GitHub" /></a>
+  <a href="https://ardenpratamamaskuri.my.id"><img src="https://img.shields.io/badge/Portfolio-141922?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTIgMTJoMjBNMTIgMmExNS4zIDE1LjMgMCAwIDEgNCAxMCAxNS4zIDE1LjMgMCAwIDEtNCAxMCAxNS4zIDE1LjMgMCAwIDEtNC0xMCAxNS4zIDE1LjMgMCAwIDEgNC0xMHoiLz48L3N2Zz4=" alt="Portfolio" /></a>
+  <a href="https://denvora.my.id"><img src="https://img.shields.io/badge/denvora.my.id-141922?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzREMzk5IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSIxNiAxOCAyMiAxMiAxNiA2Ii8+PHBvbHlsaW5lIHBvaW50cz0iOCA2IDIgMTIgOCAxOCIvPjwvc3ZnPg==" alt="Denvora" /></a>
+  <a href="https://www.linkedin.com/in/arden-pratama-maskuri-4049263b3"><img src="https://img.shields.io/badge/LinkedIn-141922?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/altaireforone_/"><img src="https://img.shields.io/badge/Instagram-141922?style=for-the-badge&logo=instagram&logoColor=E4405F" alt="Instagram" /></a>
+  <a href="https://youtube.com/@dnprtmajaa?si=GJTlmqBxI96QeZ-X"><img src="https://img.shields.io/badge/YouTube-141922?style=for-the-badge&logo=youtube&logoColor=FF0000" alt="YouTube" /></a>
+  <a href="mailto:pratamaardenm24@gmail.com"><img src="https://img.shields.io/badge/Email-141922?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" /></a>
+</p>
 
 </div>
 
