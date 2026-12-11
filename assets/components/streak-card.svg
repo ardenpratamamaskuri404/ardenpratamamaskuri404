@@ -46,7 +46,7 @@
 
   <!-- Column 1: Total Contributions -->
   <g transform="translate(79, 108)">
-    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">1,174</text>
+    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">1,176</text>
     <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Total Contributions</text>
     <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Aug 25, 2024 - Present</text>
   </g>
@@ -106,7 +106,7 @@
     </g>
 
     <!-- Multi-layer flickering 3D Flame cleanly inside top gap -->
-    <g transform="translate(0, -42) scale(1.080)">
+    <g transform="translate(0, -42) scale(1.088)">
       <g>
         <animateTransform attributeName="transform" type="scale" values="1 1; 1.06 1.12; 0.96 0.98; 1.04 1.08; 1 1" dur="1.3s" repeatCount="indefinite" />
         <!-- Outer Crimson Flame -->
@@ -118,15 +118,15 @@
       </g>
     </g>
 
-    <text x="0" y="10" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">10</text>
+    <text x="0" y="10" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">11</text>
     <text x="0" y="66" text-anchor="middle" fill="#FB923C" font-size="13.5" font-weight="700" font-family="'Segoe UI', Ubuntu, Sans-Serif">Current Streak</text>
-    <text x="0" y="90" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2 - Dec 11</text>
+    <text x="0" y="90" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2 - Dec 12</text>
   </g>
 
   <!-- Column 3: Longest Streak -->
   <g transform="translate(371, 108)">
-    <text x="0" y="0" text-anchor="middle" fill="#34D399" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">10</text>
+    <text x="0" y="0" text-anchor="middle" fill="#34D399" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">11</text>
     <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Longest Streak</text>
-    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2 - Dec 11</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2 - Dec 12</text>
   </g>
 </svg>
