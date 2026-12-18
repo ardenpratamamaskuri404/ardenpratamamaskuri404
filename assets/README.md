@@ -16,8 +16,7 @@ assets/
 │   ├── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
 │   └── profile-banner-v4.svg               # 920x340 top banner with 3D Fire & Ice rings, greeting & Engineering Mindset card
 ├── components/
-│   ├── contrib-3d-architect.gif            # Compressed 3D Three.js interactive developer stage with live GitHub data
-│   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
+│   ├── contrib-3d-octocat.svg              # Real-time auto-synced 3D contribution SVG + widened desk & jumping character
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
 │   ├── stack-playground-v3.svg             # Lightweight zero-filter 3D stack board with category icons & roaming logos
