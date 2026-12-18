@@ -48,10 +48,13 @@ const hop3 = pickTarget(31, 35, 32, 2, 0);
 const hop4 = pickTarget(45, 48, 46, 3, 0);
 const hop5 = pickTarget(49, 51, 50, 2, 0);
 const hop6 = pickTarget(27, 32, 28, 3, 1);
+const hopL1 = pickTarget(10, 19, 12, 1, 0);
+const hopL2 = pickTarget(6, 9, 8, 2, 0);
+const hopL3 = pickTarget(1, 5, 5, 3, 0);
 
 console.log(
-  'Real-time 3D jump targets:',
-  [hop1, hop2, hop3, hop4, hop5, hop6].map((t) => ({ w: t.w, d: t.d, dh: +t.dh.toFixed(1) }))
+  'Real-time 3D jump targets (L & R):',
+  [hop1, hop2, hop3, hop4, hop5, hop6, hopL1, hopL2, hopL3].map((t) => ({ w: t.w, d: t.d, dh: +t.dh.toFixed(1) }))
 );
 
 // 2. Match dark card palette (#151515 background, #27272A border)
@@ -101,14 +104,19 @@ const pStool = tileCenter(21.5, 8.5, 0);
 const pDesk = tileCenter(22.4, 7.6, 0);
 const pBayOut = tileCenter(23.0, 6.2, 0);
 const pCorridor = tileCenter(39.0, 3.5, 0);
-const pHop1 = { x: hop1.x + 18, y: hop1.yTop };
-const pHop2 = { x: hop2.x + 18, y: hop2.yTop };
-const pHop3 = { x: hop3.x + 18, y: hop3.yTop };
-const pHop4 = { x: hop4.x + 18, y: hop4.yTop };
-const pHop5 = { x: hop5.x + 18, y: hop5.yTop };
-const pHop6 = { x: hop6.x + 18, y: hop6.yTop };
+const pCorridorL = tileCenter(17.5, 3.5, 0);
+const posOrTile = (t) => (t.x !== undefined ? { x: t.x + 18, y: t.yTop } : tileCenter(t.w, t.d, t.dh || 0));
+const pHop1 = posOrTile(hop1);
+const pHop2 = posOrTile(hop2);
+const pHop3 = posOrTile(hop3);
+const pHop4 = posOrTile(hop4);
+const pHop5 = posOrTile(hop5);
+const pHop6 = posOrTile(hop6);
+const pHopL1 = posOrTile(hopL1);
+const pHopL2 = posOrTile(hopL2);
+const pHopL3 = posOrTile(hopL3);
 
-const LOOP_DUR = 12; // seconds
+const LOOP_DUR = 16; // seconds for balanced left + right exploration loop
 
 // Build synchronized timeline keyframes for body position, surface shadow, facing, legs, arms & sit offset
 const archVals = [];
@@ -257,23 +265,31 @@ function addLandHold(pt, t0, t1, dir = 1) {
   shadT.push(t0.toFixed(4), t1.toFixed(4));
 }
 
-addSitSegment(pStool, 0.0, 0.14, 5);
-addMoveSegment(pStool, pBayOut, 'walk-out', 10, 0.14, 0.21, 3);
-addMoveSegment(pBayOut, pHop1, 'hop', 46, 0.21, 0.28, 5);
-addMoveSegment(pHop1, pHop2, 'hop', 54, 0.28, 0.36, 5);
-addLandHold(pHop2, 0.36, 0.38, 1);
-addMoveSegment(pHop2, pHop3, 'hop', 50, 0.38, 0.45, 5);
-addLandHold(pHop3, 0.45, 0.47, 1);
-addMoveSegment(pHop3, pCorridor, 'walk', 16, 0.47, 0.55, 4);
-addMoveSegment(pCorridor, pHop4, 'hop', 50, 0.55, 0.62, 5);
-addMoveSegment(pHop4, pHop5, 'hop', 48, 0.62, 0.69, 4);
-addLandHold(pHop5, 0.69, 0.71, 1);
-addMoveSegment(pHop5, pHop5, 'hop', 40, 0.71, 0.77, 4);
-addLandHold(pHop5, 0.77, 0.79, -1);
-addMoveSegment(pHop5, pHop6, 'hop', 64, 0.79, 0.87, 6);
-addMoveSegment(pHop6, pBayOut, 'hop', 48, 0.87, 0.93, 5);
-addMoveSegment(pBayOut, pStool, 'walk-in', 12, 0.93, 0.96, 3);
-addSitSegment(pStool, 0.96, 1.0, 2);
+addSitSegment(pStool, 0.0, 0.09, 4);
+addMoveSegment(pStool, pBayOut, 'walk-out', 10, 0.09, 0.13, 3);
+// Right side playful exploration & tower hopping
+addMoveSegment(pBayOut, pHop1, 'hop', 44, 0.13, 0.18, 4);
+addMoveSegment(pHop1, pHop2, 'hop', 52, 0.18, 0.24, 5);
+addLandHold(pHop2, 0.24, 0.255, 1);
+addMoveSegment(pHop2, pHop3, 'hop', 50, 0.255, 0.31, 5);
+addLandHold(pHop3, 0.31, 0.325, 1);
+addMoveSegment(pHop3, pCorridor, 'walk', 14, 0.325, 0.38, 4);
+addMoveSegment(pCorridor, pHop4, 'hop', 48, 0.38, 0.43, 4);
+addMoveSegment(pHop4, pHop5, 'hop', 46, 0.43, 0.48, 4);
+addLandHold(pHop5, 0.48, 0.495, 1);
+addMoveSegment(pHop5, pHop6, 'hop', 64, 0.495, 0.56, 5);
+addMoveSegment(pHop6, pBayOut, 'hop', 46, 0.56, 0.61, 4);
+// Left side playful exploration & green block hopping
+addMoveSegment(pBayOut, pCorridorL, 'walk', 12, 0.61, 0.66, 4);
+addMoveSegment(pCorridorL, pHopL1, 'hop', 46, 0.66, 0.71, 4);
+addLandHold(pHopL1, 0.71, 0.725, -1);
+addMoveSegment(pHopL1, pHopL2, 'hop', 42, 0.725, 0.775, 4);
+addMoveSegment(pHopL2, pHopL3, 'hop', 40, 0.775, 0.82, 4);
+addMoveSegment(pHopL3, pHopL3, 'hop', 36, 0.82, 0.85, 3);
+addMoveSegment(pHopL3, pHopL1, 'hop', 52, 0.85, 0.90, 5);
+addMoveSegment(pHopL1, pBayOut, 'walk', 14, 0.90, 0.94, 4);
+addMoveSegment(pBayOut, pStool, 'walk-in', 10, 0.94, 0.965, 3);
+addSitSegment(pStool, 0.965, 1.0, 2);
 
 function sanitizeSMIL(vals, times) {
   const outV = [];

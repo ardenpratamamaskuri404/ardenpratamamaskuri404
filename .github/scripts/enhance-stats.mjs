@@ -56,43 +56,145 @@ async function fetchStreakData() {
   };
 }
 
-function chasingSnakesDefsAndBorders(idPrefix) {
-  // Perimeter for 444x239 rx=12 is ~1345
+function fieryBorderDefsAndFrame(idPrefix) {
+  // Inset rounded rect (10,10) 430x225 rx=13 gives 10px headroom on all 4 sides so flames & fireballs never clip!
+  const firePath =
+    'M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z';
+  const perim = 1287.7;
+
+  // 4 Orbiting mini fireballs racing around the perimeter while burning with sparks
+  const orbDelays = [0, -1.15, -2.3, -3.45];
+  const orbsSvg = orbDelays
+    .map((begin, idx) => {
+      const rScale = idx % 2 === 0 ? '1' : '0.86';
+      const fDur = idx % 2 === 0 ? '0.36s' : '0.44s';
+      return `
+  <g>
+    <animateMotion path="${firePath}" dur="4.6s" begin="${begin}s" rotate="auto" repeatCount="indefinite" />
+    <g transform="scale(${rScale})">
+      <!-- Blazing flame tail streaming behind moving fireball -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.18 0.85; 0.92 1.14; 1 1" dur="${fDur}" repeatCount="indefinite" />
+        <path d="M 3 0 C -2 -6, -12 -4.8, -24 0 C -12 4.8, -2 6, 3 0 Z" fill="#DC2626" opacity="0.78" />
+        <path d="M 2 0 C -1.5 -3.8, -8.5 -3, -16 0 C -8.5 3, -1.5 3.8, 2 0 Z" fill="#F97316" opacity="0.94" />
+        <path d="M 1.5 0 C -1 -2.1, -5 -1.6, -9.5 0 C -5 1.6, -1 2.1, 1.5 0 Z" fill="#FEF08A" />
+      </g>
+      <!-- Flying sparks trailing behind -->
+      <circle cx="-18" cy="-2.2" r="1.3" fill="#FDE047" opacity="0.9">
+        <animate attributeName="cx" values="-12;-28" dur="0.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.95;0" dur="0.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-15" cy="2.2" r="1.0" fill="#FB923C" opacity="0.85">
+        <animate attributeName="cx" values="-10;-24" dur="0.52s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="0.52s" repeatCount="indefinite" />
+      </circle>
+      <!-- Burning Fireball Core -->
+      <circle cx="0" cy="0" r="8.2" fill="url(#${idPrefix}OrbAura)" />
+      <circle cx="0" cy="0" r="3.6" fill="#F97316" />
+      <circle cx="0.6" cy="0" r="2.2" fill="#FEF08A" />
+      <circle cx="1.0" cy="0" r="1.1" fill="#FFFFFF" />
+    </g>
+  </g>`;
+    })
+    .join('');
+
+  // Continuous overlapping organic flame waves licking along all 4 edges (inspired by blazing spade silhouette)
+  const buildEdgeFlames = (pts) =>
+    pts
+      .map(
+        (f, i) => `
+  <g transform="translate(${f.x}, ${f.y}) rotate(${f.rot}) scale(${f.s})">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="${f.dur}" begin="${(i * 0.13).toFixed(2)}s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>`
+      )
+      .join('');
+
+  const flameAnchors = [
+    // Top edge continuous overlapping flame ribbon
+    { x: 56, y: 10, rot: -6, s: 1.0, dur: '0.72s' },
+    { x: 102, y: 10, rot: 4, s: 1.08, dur: '0.64s' },
+    { x: 152, y: 10, rot: -5, s: 0.96, dur: '0.78s' },
+    { x: 202, y: 10, rot: 5, s: 1.05, dur: '0.60s' },
+    { x: 252, y: 10, rot: -4, s: 1.08, dur: '0.68s' },
+    { x: 302, y: 10, rot: 6, s: 0.98, dur: '0.74s' },
+    { x: 350, y: 10, rot: -5, s: 1.04, dur: '0.62s' },
+    { x: 396, y: 10, rot: 5, s: 0.95, dur: '0.70s' },
+    // Right edge
+    { x: 440, y: 58, rot: 86, s: 0.95, dur: '0.66s' },
+    { x: 440, y: 104, rot: 94, s: 1.04, dur: '0.58s' },
+    { x: 440, y: 150, rot: 88, s: 1.02, dur: '0.72s' },
+    { x: 440, y: 194, rot: 95, s: 0.94, dur: '0.64s' },
+    // Bottom edge
+    { x: 394, y: 235, rot: 175, s: 0.96, dur: '0.70s' },
+    { x: 348, y: 235, rot: 185, s: 1.05, dur: '0.62s' },
+    { x: 298, y: 235, rot: 176, s: 1.02, dur: '0.74s' },
+    { x: 248, y: 235, rot: 184, s: 1.08, dur: '0.60s' },
+    { x: 198, y: 235, rot: 174, s: 1.04, dur: '0.68s' },
+    { x: 148, y: 235, rot: 186, s: 0.96, dur: '0.76s' },
+    { x: 100, y: 235, rot: 176, s: 1.06, dur: '0.64s' },
+    { x: 54, y: 235, rot: 185, s: 0.95, dur: '0.72s' },
+    // Left edge
+    { x: 10, y: 192, rot: -94, s: 0.95, dur: '0.66s' },
+    { x: 10, y: 148, rot: -86, s: 1.04, dur: '0.60s' },
+    { x: 10, y: 102, rot: -93, s: 1.02, dur: '0.72s' },
+    { x: 10, y: 58, rot: -86, s: 0.94, dur: '0.64s' },
+  ];
+  const flameWisps = buildEdgeFlames(flameAnchors);
+
   return {
     defs: `
     <linearGradient id="${idPrefix}Bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#191922" />
-      <stop offset="55%" stop-color="#141419" />
-      <stop offset="100%" stop-color="#0F1015" />
+      <stop offset="0%" stop-color="#191315" />
+      <stop offset="55%" stop-color="#141317" />
+      <stop offset="100%" stop-color="#0F0F13" />
     </linearGradient>
-    <linearGradient id="${idPrefix}Snake1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="1" />
-      <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
+    <linearGradient id="${idPrefix}Fire1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0" />
+      <stop offset="35%" stop-color="#EA580C" stop-opacity="0.92" />
+      <stop offset="75%" stop-color="#F97316" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="1" />
     </linearGradient>
-    <linearGradient id="${idPrefix}Snake2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FB923C" stop-opacity="0" />
-      <stop offset="55%" stop-color="#FB923C" stop-opacity="1" />
-      <stop offset="100%" stop-color="#F43F5E" stop-opacity="1" />
+    <linearGradient id="${idPrefix}Fire2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0" />
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.95" />
+      <stop offset="85%" stop-color="#FACC15" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
     </linearGradient>
+    <radialGradient id="${idPrefix}OrbAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.60" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </radialGradient>
     <filter id="${idPrefix}Glow" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feGaussianBlur stdDeviation="2.0" result="b" />
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>`,
     frame: `
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="url(#${idPrefix}Bg)" stroke="#27272A" stroke-width="1.3" />
-  <rect x="4" y="4" width="442" height="237" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#${idPrefix}Snake1)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#${idPrefix}Glow)">
-    <animate attributeName="stroke-dashoffset" from="0" to="-1345" dur="4.4s" repeatCount="indefinite" />
-  </rect>
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#${idPrefix}Snake2)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#${idPrefix}Glow)">
-    <animate attributeName="stroke-dashoffset" from="-672.5" to="-2017.5" dur="4.4s" repeatCount="indefinite" />
-  </rect>`,
+  <rect x="10" y="10" width="430" height="225" rx="13" fill="url(#${idPrefix}Bg)" stroke="#451A10" stroke-width="1.4" />
+  <rect x="11" y="11" width="428" height="223" rx="12" fill="none" stroke="#F97316" stroke-opacity="0.14" stroke-width="1" />
+  <!-- Warm continuous ember glow border -->
+  <path d="${firePath}" fill="none" stroke="#EA580C" stroke-opacity="0.26" stroke-width="6" />
+  <!-- Chasing blazing flame streaks -->
+  <path d="${firePath}" fill="none" stroke="url(#${idPrefix}Fire1)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="235 ${(perim - 235).toFixed(1)}">
+    <animate attributeName="stroke-dashoffset" from="0" to="-${perim}" dur="4.6s" repeatCount="indefinite" />
+  </path>
+  <path d="${firePath}" fill="none" stroke="url(#${idPrefix}Fire2)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="190 ${(perim - 190).toFixed(1)}">
+    <animate attributeName="stroke-dashoffset" from="-${(perim / 2).toFixed(1)}" to="-${(perim * 1.5).toFixed(1)}" dur="4.6s" repeatCount="indefinite" />
+  </path>
+  <!-- Flickering border flame tongues -->
+  ${flameWisps}
+  <!-- Orbiting flaming fireballs with sparks -->
+  ${orbsSvg}`,
   };
 }
 
 function buildStatsSvg(d) {
-  const { defs, frame } = chasingSnakesDefsAndBorders('st');
+  const { defs, frame } = fieryBorderDefsAndFrame('st');
   const rows = [
     {
       label: 'Total Stars Earned:',
@@ -156,14 +258,14 @@ function buildStatsSvg(d) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="245" viewBox="0 0 450 245">
   <defs>${defs}
     <linearGradient id="stTitleBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#A78BFA" />
-      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+      <stop offset="0%" stop-color="#FACC15" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="stRankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#A78BFA" />
-      <stop offset="100%" stop-color="#FB923C" />
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#DC2626" />
     </linearGradient>
   </defs>
   ${frame}
@@ -183,7 +285,7 @@ function buildStatsSvg(d) {
 }
 
 function buildStreakSvg(d) {
-  const { defs, frame } = chasingSnakesDefsAndBorders('sk');
+  const { defs, frame } = fieryBorderDefsAndFrame('sk');
   const streakNum = Math.max(0, parseInt(String(d.current).replace(/,/g, ''), 10) || 0);
   // Flame embers scale dynamically with streak count (4 to 10 particles)
   const sparkCount = Math.min(10, Math.max(4, streakNum + 1));

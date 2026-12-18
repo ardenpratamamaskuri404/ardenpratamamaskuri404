@@ -1,22 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="245" viewBox="0 0 450 245">
   <defs>
     <linearGradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#191922" />
-      <stop offset="55%" stop-color="#141419" />
-      <stop offset="100%" stop-color="#0F1015" />
+      <stop offset="0%" stop-color="#191315" />
+      <stop offset="55%" stop-color="#141317" />
+      <stop offset="100%" stop-color="#0F0F13" />
     </linearGradient>
-    <linearGradient id="skSnake1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="1" />
-      <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
+    <linearGradient id="skFire1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0" />
+      <stop offset="35%" stop-color="#EA580C" stop-opacity="0.92" />
+      <stop offset="75%" stop-color="#F97316" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="1" />
     </linearGradient>
-    <linearGradient id="skSnake2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FB923C" stop-opacity="0" />
-      <stop offset="55%" stop-color="#FB923C" stop-opacity="1" />
-      <stop offset="100%" stop-color="#F43F5E" stop-opacity="1" />
+    <linearGradient id="skFire2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0" />
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.95" />
+      <stop offset="85%" stop-color="#FACC15" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
     </linearGradient>
+    <radialGradient id="skOrbAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#F97316" stop-opacity="0.60" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </radialGradient>
     <filter id="skGlow" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="2.6" result="b" />
+      <feGaussianBlur stdDeviation="2.0" result="b" />
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <linearGradient id="skRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -31,14 +38,317 @@
     </radialGradient>
   </defs>
   
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="url(#skBg)" stroke="#27272A" stroke-width="1.3" />
-  <rect x="4" y="4" width="442" height="237" rx="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#skSnake1)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#skGlow)">
-    <animate attributeName="stroke-dashoffset" from="0" to="-1345" dur="4.4s" repeatCount="indefinite" />
-  </rect>
-  <rect x="3" y="3" width="444" height="239" rx="12" fill="none" stroke="url(#skSnake2)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="175 1170" filter="url(#skGlow)">
-    <animate attributeName="stroke-dashoffset" from="-672.5" to="-2017.5" dur="4.4s" repeatCount="indefinite" />
-  </rect>
+  <rect x="10" y="10" width="430" height="225" rx="13" fill="url(#skBg)" stroke="#451A10" stroke-width="1.4" />
+  <rect x="11" y="11" width="428" height="223" rx="12" fill="none" stroke="#F97316" stroke-opacity="0.14" stroke-width="1" />
+  <!-- Warm continuous ember glow border -->
+  <path d="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" fill="none" stroke="#EA580C" stroke-opacity="0.26" stroke-width="6" />
+  <!-- Chasing blazing flame streaks -->
+  <path d="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" fill="none" stroke="url(#skFire1)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="235 1052.7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-1287.7" dur="4.6s" repeatCount="indefinite" />
+  </path>
+  <path d="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" fill="none" stroke="url(#skFire2)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="190 1097.7">
+    <animate attributeName="stroke-dashoffset" from="-643.9" to="-1931.6" dur="4.6s" repeatCount="indefinite" />
+  </path>
+  <!-- Flickering border flame tongues -->
+  
+  <g transform="translate(56, 10) rotate(-6) scale(1)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.72s" begin="0.00s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(102, 10) rotate(4) scale(1.08)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.64s" begin="0.13s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(152, 10) rotate(-5) scale(0.96)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.78s" begin="0.26s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(202, 10) rotate(5) scale(1.05)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.60s" begin="0.39s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(252, 10) rotate(-4) scale(1.08)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.68s" begin="0.52s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(302, 10) rotate(6) scale(0.98)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.74s" begin="0.65s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(350, 10) rotate(-5) scale(1.04)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.62s" begin="0.78s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(396, 10) rotate(5) scale(0.95)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.70s" begin="0.91s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(440, 58) rotate(86) scale(0.95)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.66s" begin="1.04s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(440, 104) rotate(94) scale(1.04)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.58s" begin="1.17s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(440, 150) rotate(88) scale(1.02)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.72s" begin="1.30s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(440, 194) rotate(95) scale(0.94)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.64s" begin="1.43s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(394, 235) rotate(175) scale(0.96)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.70s" begin="1.56s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(348, 235) rotate(185) scale(1.05)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.62s" begin="1.69s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(298, 235) rotate(176) scale(1.02)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.74s" begin="1.82s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(248, 235) rotate(184) scale(1.08)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.60s" begin="1.95s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(198, 235) rotate(174) scale(1.04)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.68s" begin="2.08s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(148, 235) rotate(186) scale(0.96)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.76s" begin="2.21s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(100, 235) rotate(176) scale(1.06)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.64s" begin="2.34s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(54, 235) rotate(185) scale(0.95)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.72s" begin="2.47s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(10, 192) rotate(-94) scale(0.95)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.66s" begin="2.60s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(10, 148) rotate(-86) scale(1.04)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.60s" begin="2.73s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(10, 102) rotate(-93) scale(1.02)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.72s" begin="2.86s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <g transform="translate(10, 58) rotate(-86) scale(0.94)">
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="0.94 0.78; 1.06 1.08; 0.96 0.88; 1.04 1.02; 0.94 0.78" dur="0.64s" begin="2.99s" repeatCount="indefinite" />
+      <path d="M -20 1 C -15 -3, -9 -7.5, -3 -9 C -1 -9.5, 2 -7, 4 -8.2 C 9 -6.2, 15 -2.5, 20 1 Z" fill="#DC2626" opacity="0.52" />
+      <path d="M -14 1 C -10 -2.2, -6 -5.6, -2 -6.8 C 0 -7.2, 2 -5, 4 -6 C 8 -4.5, 11 -1.8, 14 1 Z" fill="#F97316" opacity="0.82" />
+      <path d="M -8 1 C -5 -1.4, -3 -3.6, -0.8 -4.4 C 1 -4.6, 2.5 -3, 4 -3.6 C 6 -2.6, 7 -1, 8 1 Z" fill="#FEF08A" opacity="0.92" />
+    </g>
+  </g>
+  <!-- Orbiting flaming fireballs with sparks -->
+  
+  <g>
+    <animateMotion path="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" dur="4.6s" begin="0s" rotate="auto" repeatCount="indefinite" />
+    <g transform="scale(1)">
+      <!-- Blazing flame tail streaming behind moving fireball -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.18 0.85; 0.92 1.14; 1 1" dur="0.36s" repeatCount="indefinite" />
+        <path d="M 3 0 C -2 -6, -12 -4.8, -24 0 C -12 4.8, -2 6, 3 0 Z" fill="#DC2626" opacity="0.78" />
+        <path d="M 2 0 C -1.5 -3.8, -8.5 -3, -16 0 C -8.5 3, -1.5 3.8, 2 0 Z" fill="#F97316" opacity="0.94" />
+        <path d="M 1.5 0 C -1 -2.1, -5 -1.6, -9.5 0 C -5 1.6, -1 2.1, 1.5 0 Z" fill="#FEF08A" />
+      </g>
+      <!-- Flying sparks trailing behind -->
+      <circle cx="-18" cy="-2.2" r="1.3" fill="#FDE047" opacity="0.9">
+        <animate attributeName="cx" values="-12;-28" dur="0.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.95;0" dur="0.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-15" cy="2.2" r="1.0" fill="#FB923C" opacity="0.85">
+        <animate attributeName="cx" values="-10;-24" dur="0.52s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="0.52s" repeatCount="indefinite" />
+      </circle>
+      <!-- Burning Fireball Core -->
+      <circle cx="0" cy="0" r="8.2" fill="url(#skOrbAura)" />
+      <circle cx="0" cy="0" r="3.6" fill="#F97316" />
+      <circle cx="0.6" cy="0" r="2.2" fill="#FEF08A" />
+      <circle cx="1.0" cy="0" r="1.1" fill="#FFFFFF" />
+    </g>
+  </g>
+  <g>
+    <animateMotion path="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" dur="4.6s" begin="-1.15s" rotate="auto" repeatCount="indefinite" />
+    <g transform="scale(0.86)">
+      <!-- Blazing flame tail streaming behind moving fireball -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.18 0.85; 0.92 1.14; 1 1" dur="0.44s" repeatCount="indefinite" />
+        <path d="M 3 0 C -2 -6, -12 -4.8, -24 0 C -12 4.8, -2 6, 3 0 Z" fill="#DC2626" opacity="0.78" />
+        <path d="M 2 0 C -1.5 -3.8, -8.5 -3, -16 0 C -8.5 3, -1.5 3.8, 2 0 Z" fill="#F97316" opacity="0.94" />
+        <path d="M 1.5 0 C -1 -2.1, -5 -1.6, -9.5 0 C -5 1.6, -1 2.1, 1.5 0 Z" fill="#FEF08A" />
+      </g>
+      <!-- Flying sparks trailing behind -->
+      <circle cx="-18" cy="-2.2" r="1.3" fill="#FDE047" opacity="0.9">
+        <animate attributeName="cx" values="-12;-28" dur="0.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.95;0" dur="0.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-15" cy="2.2" r="1.0" fill="#FB923C" opacity="0.85">
+        <animate attributeName="cx" values="-10;-24" dur="0.52s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="0.52s" repeatCount="indefinite" />
+      </circle>
+      <!-- Burning Fireball Core -->
+      <circle cx="0" cy="0" r="8.2" fill="url(#skOrbAura)" />
+      <circle cx="0" cy="0" r="3.6" fill="#F97316" />
+      <circle cx="0.6" cy="0" r="2.2" fill="#FEF08A" />
+      <circle cx="1.0" cy="0" r="1.1" fill="#FFFFFF" />
+    </g>
+  </g>
+  <g>
+    <animateMotion path="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" dur="4.6s" begin="-2.3s" rotate="auto" repeatCount="indefinite" />
+    <g transform="scale(1)">
+      <!-- Blazing flame tail streaming behind moving fireball -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.18 0.85; 0.92 1.14; 1 1" dur="0.36s" repeatCount="indefinite" />
+        <path d="M 3 0 C -2 -6, -12 -4.8, -24 0 C -12 4.8, -2 6, 3 0 Z" fill="#DC2626" opacity="0.78" />
+        <path d="M 2 0 C -1.5 -3.8, -8.5 -3, -16 0 C -8.5 3, -1.5 3.8, 2 0 Z" fill="#F97316" opacity="0.94" />
+        <path d="M 1.5 0 C -1 -2.1, -5 -1.6, -9.5 0 C -5 1.6, -1 2.1, 1.5 0 Z" fill="#FEF08A" />
+      </g>
+      <!-- Flying sparks trailing behind -->
+      <circle cx="-18" cy="-2.2" r="1.3" fill="#FDE047" opacity="0.9">
+        <animate attributeName="cx" values="-12;-28" dur="0.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.95;0" dur="0.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-15" cy="2.2" r="1.0" fill="#FB923C" opacity="0.85">
+        <animate attributeName="cx" values="-10;-24" dur="0.52s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="0.52s" repeatCount="indefinite" />
+      </circle>
+      <!-- Burning Fireball Core -->
+      <circle cx="0" cy="0" r="8.2" fill="url(#skOrbAura)" />
+      <circle cx="0" cy="0" r="3.6" fill="#F97316" />
+      <circle cx="0.6" cy="0" r="2.2" fill="#FEF08A" />
+      <circle cx="1.0" cy="0" r="1.1" fill="#FFFFFF" />
+    </g>
+  </g>
+  <g>
+    <animateMotion path="M 23 10 L 427 10 A 13 13 0 0 1 440 23 L 440 222 A 13 13 0 0 1 427 235 L 23 235 A 13 13 0 0 1 10 222 L 10 23 A 13 13 0 0 1 23 10 Z" dur="4.6s" begin="-3.45s" rotate="auto" repeatCount="indefinite" />
+    <g transform="scale(0.86)">
+      <!-- Blazing flame tail streaming behind moving fireball -->
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1; 1.18 0.85; 0.92 1.14; 1 1" dur="0.44s" repeatCount="indefinite" />
+        <path d="M 3 0 C -2 -6, -12 -4.8, -24 0 C -12 4.8, -2 6, 3 0 Z" fill="#DC2626" opacity="0.78" />
+        <path d="M 2 0 C -1.5 -3.8, -8.5 -3, -16 0 C -8.5 3, -1.5 3.8, 2 0 Z" fill="#F97316" opacity="0.94" />
+        <path d="M 1.5 0 C -1 -2.1, -5 -1.6, -9.5 0 C -5 1.6, -1 2.1, 1.5 0 Z" fill="#FEF08A" />
+      </g>
+      <!-- Flying sparks trailing behind -->
+      <circle cx="-18" cy="-2.2" r="1.3" fill="#FDE047" opacity="0.9">
+        <animate attributeName="cx" values="-12;-28" dur="0.44s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.95;0" dur="0.44s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="-15" cy="2.2" r="1.0" fill="#FB923C" opacity="0.85">
+        <animate attributeName="cx" values="-10;-24" dur="0.52s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.9;0" dur="0.52s" repeatCount="indefinite" />
+      </circle>
+      <!-- Burning Fireball Core -->
+      <circle cx="0" cy="0" r="8.2" fill="url(#skOrbAura)" />
+      <circle cx="0" cy="0" r="3.6" fill="#F97316" />
+      <circle cx="0.6" cy="0" r="2.2" fill="#FEF08A" />
+      <circle cx="1.0" cy="0" r="1.1" fill="#FFFFFF" />
+    </g>
+  </g>
 
   <!-- Subtle column dividers -->
   <line x1="152" y1="42" x2="152" y2="204" stroke="#27272A" stroke-width="1" />
