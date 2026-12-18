@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const USER = 'ardenpratamamaskuri404';
 const AVATAR_URL = 'https://avatars.githubusercontent.com/u/179373020?v=4&s=256';
-const OUT_PATH = path.resolve('assets/banners/profile-banner-v2.svg');
+const OUT_PATH = path.resolve('assets/banners/profile-banner-v3.svg');
 
 const res = await fetch(AVATAR_URL);
 if (!res.ok) throw new Error(`Failed to fetch avatar: ${res.status}`);
@@ -114,10 +114,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
   <rect x="2" y="2" width="916" height="336" rx="18" fill="url(#fireGlow)" />
   <rect x="2" y="2" width="916" height="336" rx="18" fill="url(#iceGlow)" />
 
-  <!-- Subtle architectural diagonal grid highlights -->
+  <!-- Subtle architectural vertical dividers -->
   <g stroke="#1E293B" stroke-opacity="0.35" stroke-width="1">
-    <line x1="226" y1="2" x2="226" y2="338" stroke-dasharray="4 6" />
-    <line x1="650" y1="2" x2="650" y2="338" stroke-dasharray="4 6" />
+    <line x1="224" y1="2" x2="224" y2="338" stroke-dasharray="4 6" />
+    <line x1="658" y1="2" x2="658" y2="338" stroke-dasharray="4 6" />
   </g>
 
   <!-- Outer Border Fire Snake (Clockwise) & Ice Snake (Counter-Clockwise) -->
@@ -177,7 +177,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
   </g>
 
   <!-- CENTER: Greeting, Identity, Bio & Quick Highlights -->
-  <g transform="translate(248, 42)">
+  <g transform="translate(238, 42)">
     <!-- Animated Typing Greeting -->
     <g>
       <g transform="translate(0, 2)" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -195,37 +195,37 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
     </g>
 
     <!-- Name -->
-    <text x="0" y="64" fill="#FAFAFA" font-size="27" font-weight="800" font-family="'Segoe UI', Ubuntu, sans-serif">
+    <text x="0" y="64" fill="#FAFAFA" font-size="24.5" font-weight="800" font-family="'Segoe UI', Ubuntu, sans-serif">
       Hi, I'm <tspan fill="url(#nameGrad)">Arden Pratama Maskuri</tspan>
     </text>
 
     <!-- Subtitle -->
-    <text x="0" y="96" fill="#E4E4E7" font-size="14" font-weight="600" font-family="'Segoe UI', Ubuntu, sans-serif">
-      Software Engineer  ·  Web &amp; Mobile Developer  ·  Depok, Indonesia
+    <text x="0" y="95" fill="#E4E4E7" font-size="13.5" font-weight="600" font-family="'Segoe UI', Ubuntu, sans-serif">
+      Software Engineer  ·  Web &amp; Mobile Developer  ·  Depok, ID
     </text>
 
-    <rect x="0" y="114" width="180" height="2.2" rx="1" fill="url(#nameGrad)" opacity="0.6" />
+    <rect x="0" y="113" width="180" height="2.2" rx="1" fill="url(#nameGrad)" opacity="0.6" />
 
     <!-- Warm English Visitor Message -->
-    <text x="0" y="146" fill="#94A3B8" font-size="13" font-weight="500" font-family="'Segoe UI', Ubuntu, sans-serif">
+    <text x="0" y="145" fill="#94A3B8" font-size="13" font-weight="500" font-family="'Segoe UI', Ubuntu, sans-serif">
       Glad you stopped by my GitHub! Explore my open-source projects,
     </text>
-    <text x="0" y="167" fill="#94A3B8" font-size="13" font-weight="500" font-family="'Segoe UI', Ubuntu, sans-serif">
+    <text x="0" y="166" fill="#94A3B8" font-size="13" font-weight="500" font-family="'Segoe UI', Ubuntu, sans-serif">
       full-stack architecture work, and developer CLI tools below.
     </text>
 
-    <!-- Live Highlight Metrics Chips (Zero purple, SVG icons, spacious bottom margin) -->
+    <!-- Live Highlight Metrics Chips (spacious padding) -->
     <g transform="translate(0, 196)">
       <!-- Chip 1: Public Repos -->
-      <rect x="0" y="0" width="128" height="30" rx="8" fill="#121822" stroke="#253244" stroke-width="1.1" />
+      <rect x="0" y="0" width="132" height="30" rx="8" fill="#121822" stroke="#253244" stroke-width="1.1" />
       <g transform="translate(10, 8) scale(0.6)" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
       </g>
       <text x="30" y="19.5" fill="#E2E8F0" font-size="11.5" font-weight="700" font-family="'Segoe UI', Ubuntu, sans-serif">${repoCount} Public Repos</text>
 
       <!-- Chip 2: Total Stars -->
-      <g transform="translate(138, 0)">
-        <rect x="0" y="0" width="108" height="30" rx="8" fill="#121822" stroke="#253244" stroke-width="1.1" />
+      <g transform="translate(142, 0)">
+        <rect x="0" y="0" width="124" height="30" rx="8" fill="#121822" stroke="#253244" stroke-width="1.1" />
         <g transform="translate(10, 8) scale(0.6)" fill="#FACC15">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
         </g>
@@ -233,8 +233,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
       </g>
 
       <!-- Chip 3: Availability -->
-      <g transform="translate(256, 0)">
-        <rect x="0" y="0" width="128" height="30" rx="8" fill="#0E1D19" stroke="#1E3A34" stroke-width="1.1" />
+      <g transform="translate(276, 0)">
+        <rect x="0" y="0" width="126" height="30" rx="8" fill="#0E1D19" stroke="#1E3A34" stroke-width="1.1" />
         <g transform="translate(10, 8) scale(0.6)" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
         </g>
@@ -248,11 +248,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
     </text>
   </g>
 
-  <!-- RIGHT: Personal Developer Profile Bento Card (Replaces Build/Ship/Scale/Repeat) -->
-  <g transform="translate(668, 42)">
-    <rect x="0" y="4" width="224" height="256" rx="14" fill="#05080C" opacity="0.8" />
-    <rect x="0" y="0" width="224" height="256" rx="14" fill="url(#panelSurf)" stroke="#233042" stroke-width="1.3" />
-    <rect x="1" y="1" width="222" height="1" fill="#FFFFFF" fill-opacity="0.08" />
+  <!-- RIGHT: Personal Developer Profile Bento Card -->
+  <g transform="translate(674, 42)">
+    <rect x="0" y="4" width="218" height="256" rx="14" fill="#05080C" opacity="0.8" />
+    <rect x="0" y="0" width="218" height="256" rx="14" fill="url(#panelSurf)" stroke="#233042" stroke-width="1.3" />
+    <rect x="1" y="1" width="216" height="1" fill="#FFFFFF" fill-opacity="0.08" />
 
     <!-- Card Header with User Icon -->
     <g transform="translate(16, 16)">
