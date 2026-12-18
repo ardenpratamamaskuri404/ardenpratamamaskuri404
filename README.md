@@ -114,7 +114,7 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
 </p>
 
 <p align="center">
-  <img src="./assets/components/contrib-3d-octocat.svg" alt="3D Contribution Activity" width="100%" />
+  <img src="./assets/components/contrib-3d-architect.gif" alt="3D Contribution Activity — The Quiet Architect" width="100%" />
 </p>
 
 ---

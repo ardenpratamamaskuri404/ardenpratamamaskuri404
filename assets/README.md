@@ -16,6 +16,7 @@ assets/
 │   ├── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
 │   └── profile-banner.svg                  # Spacious top hero banner with avatar, animated greeting & lights
 ├── components/
+│   ├── contrib-3d-architect.gif            # Compressed 3D Three.js interactive developer stage with live GitHub data
 │   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header
 │   ├── footer-wave.svg                     # Monochrome charcoal/gray footer wave
 │   ├── quote-card.svg                      # Dark bento quote card
