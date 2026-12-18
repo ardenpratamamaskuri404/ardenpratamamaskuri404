@@ -14,7 +14,7 @@ assets/
 │   └── denvora-mark-light.png              # Official Denvora "D" mark (light mode)
 ├── banners/
 │   ├── hero-banner.gif                     # Animated Arden Pratama Maskuri profile hero banner
-│   └── profile-banner.svg                  # Spacious top hero banner with avatar, animated greeting & lights
+│   └── profile-banner-v2.svg               # 920x340 top banner with 3D Fire & Ice rings, greeting & Arden profile card
 ├── components/
 │   ├── contrib-3d-architect.gif            # Compressed 3D Three.js interactive developer stage with live GitHub data
 │   ├── contrib-3d-octocat.svg              # Looping animated 3D contribution graph + animated Octocat & typing header

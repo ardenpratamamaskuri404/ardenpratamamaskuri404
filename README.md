@@ -2,7 +2,7 @@
 
 <br />
 
-<img src="./assets/banners/profile-banner.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
+<img src="./assets/banners/profile-banner-v2.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
 
 <br /><br />
 
@@ -59,6 +59,12 @@ I'm **Arden Pratama Maskuri**, a **Software Engineer** based in Depok, Indonesia
     <th align="left" width="46%">Description</th>
     <th align="center" width="16%">Stack</th>
     <th align="center" width="11%">Link</th>
+  </tr>
+  <tr>
+    <td><strong><a href="https://github.com/ardenpratamamaskuri404/DevTrace">DevTrace</a></strong></td>
+    <td>Local&#8209;first CLI to inspect Git changes, trace static JS/TS module impact, and generate Markdown/JSON review reports.</td>
+    <td align="center"><img src="https://img.shields.io/badge/TypeScript-141922?style=flat-square&logo=typescript&logoColor=3178C6" height="22" alt="TypeScript" /></td>
+    <td align="center"><a href="https://github.com/ardenpratamamaskuri404/DevTrace">Open&nbsp;&#8594;</a></td>
   </tr>
   <tr>
     <td><strong><a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills">denvora&#8209;ai&#8209;skills</a></strong></td>
