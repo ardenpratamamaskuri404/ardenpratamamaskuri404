@@ -2,7 +2,7 @@
 
 <br />
 
-<img src="./assets/banners/profile-banner-v3.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
+<img src="./assets/banners/profile-banner-v4.svg" alt="Welcome to Arden Pratama Maskuri's GitHub Profile" width="100%" />
 
 <br /><br />
 

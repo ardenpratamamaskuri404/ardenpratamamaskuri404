@@ -5,7 +5,6 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-// Resolve puppeteer-core & ffmpeg from local or scratch banner-gen
 function resolvePkg(name, fallback) {
   try {
     return require(name);
@@ -22,7 +21,7 @@ let ffmpegBin = 'ffmpeg';
 try {
   ffmpegBin = resolvePkg('ffmpeg-static', path.join(SCRATCH_NM, 'ffmpeg-static'));
 } catch {
-  // fall back to system ffmpeg on Linux/CI
+  // fallback to system ffmpeg
 }
 
 function findChrome() {
@@ -40,63 +39,80 @@ function findChrome() {
   throw new Error('Chrome/Chromium binary not found');
 }
 
-// 1. Parse live real GitHub contribution data from repo files
-function loadLiveGithubData() {
-  const svg3dPath = path.resolve('profile-3d-contrib/profile-night-green.svg');
-  const streakPath = path.resolve('assets/components/streak-card.svg');
-  const statsPath = path.resolve('assets/components/stats-card.svg');
+// 1. Load & extend the original 3D Octocat SVG (restored intact + widened side bay for laptop!)
+function prepareExtendedSvg() {
+  const srcPath = fs.existsSync(path.resolve('assets/components/contrib-3d-octocat.svg'))
+    ? path.resolve('assets/components/contrib-3d-octocat.svg')
+    : path.resolve('profile-3d-contrib/profile-night-green.svg');
 
-  const svg3d = fs.existsSync(svg3dPath) ? fs.readFileSync(svg3dPath, 'utf8') : '';
-  const streakSvg = fs.existsSync(streakPath) ? fs.readFileSync(streakPath, 'utf8') : '';
-  const statsSvg = fs.existsSync(statsPath) ? fs.readFileSync(statsPath, 'utf8') : '';
+  let svg = fs.readFileSync(srcPath, 'utf8');
 
-  const contribs = Number(svg3d.match(/(\d+)\s*<\/text>\s*<text[^>]*>contributions/)?.[1] || 1296);
-  const stars = Number(statsSvg.match(/Total Stars Earned:<\/text>\s*<text[^>]*>(\d+)<\/text>/)?.[1] || 9);
-  const currentStreak = streakSvg.match(/>Current Streak<\/text>[\s\S]*?<text[^>]*y="10"[^>]*>(\d+)<\/text>/)?.[1]
-    || streakSvg.match(/font-size="30"[^>]*>(\d+)<\/text>/)?.[1]
-    || '7';
+  // Parse all real 370 tiles from profile-night-green.svg (live uncropped coordinates & bar heights)
+  const raw3d = fs.readFileSync(path.resolve('profile-3d-contrib/profile-night-green.svg'), 'utf8');
+  const tileRe =
+    /<g transform="translate\(([\d.]+) ([\d.]+)\)">(?:<animateTransform[^>]*values="([^;]+);([^"]+)"[^>]*><\/animateTransform>)?<rect[^>]*class="cont-top-(\d)"[^>]*><\/rect><rect[^>]*height="([\d.]+)"/g;
 
-  // Extract actual levels across 370 days -> downsample into 14 recent/pooled columns x 4 back rows + side blocks
-  const levels = [...svg3d.matchAll(/class="cont-top-(\d)"/g)].map((m) => Number(m[1]));
-  // Group into weeks (52+)
-  const weeks = [];
-  for (let i = 0; i < levels.length; i += 7) {
-    weeks.push(levels.slice(i, i + 7));
+  const tiles = [];
+  let m;
+  while ((m = tileRe.exec(raw3d)) !== null) {
+    const x = +m[1];
+    const y = +m[2];
+    const yBase = m[3] ? +m[3].split(' ')[1] : y;
+    const lvl = +m[5];
+    const h = +m[6];
+    const w = Math.round(((x - 140) / 20 + (yBase - 154.18) / 11.547) / 2);
+    const d = Math.round(((yBase - 154.18) / 11.547 - (x - 140) / 20) / 2);
+    const dh = Math.max(0, (h - 2.6) * 1.15); // exact screen pixel elevation of top face
+    tiles.push({ w, d, x, yBase, yTop: y, lvl, h, dh });
   }
-  // Sample 14 evenly-spaced recent/summary weeks so all real spikes show across the 3D rear wall
-  const COLS = 13;
-  const grid = [];
-  for (let c = 0; c < COLS; c++) {
-    const startW = Math.floor((c / COLS) * weeks.length);
-    const endW = Math.max(startW + 1, Math.floor(((c + 1) / COLS) * weeks.length));
-    const colVals = [0, 0, 0, 0];
-    for (let w = startW; w < endW; w++) {
-      const wk = weeks[w] || [];
-      // Map 7 days into 3-4 isometric terrace rows cleanly
-      for (let d = 0; d < wk.length; d++) {
-        const r = Math.min(3, Math.floor(d / 2));
-        colVals[r] = Math.max(colVals[r], wk[d] || 0);
-      }
+
+  // Widen the middle contribution walkway to the side (w=20..26, d=7..10 -> 7x4 bay for desk/laptop!)
+  // Rendered in exact isometric painter order (sorted by w + d, then w) right before radar/donut
+  const bayTiles = [];
+  for (let w = 20; w <= 26; w++) {
+    for (let d = 7; d <= 10; d++) {
+      const tx = (140 + (w - d) * 20).toFixed(2).replace(/\.00$/, '');
+      const ty = (154.18 + (w + d) * 11.547).toFixed(2);
+      bayTiles.push(
+        `<g transform="translate(${tx} ${ty})"><rect stroke="none" x="0" y="0" width="18" height="18" transform="skewY(-30) skewX(40.89) scale(1 1.15)" class="cont-top-0"></rect><rect stroke="none" x="0" y="0" width="18" height="2.6" transform="skewY(30) scale(1 1.15)" class="cont-left-0"></rect><rect stroke="none" x="0" y="0" width="18" height="2.6" transform="translate(18 10.39) skewY(-30) scale(1 1.15)" class="cont-right-0"></rect></g>`
+      );
     }
-    grid.push(colVals);
   }
 
-  // Last 26 weeks bar heights for live floating HUD chart
-  const recentWeeks = weeks.slice(-26).map((wk) => wk.reduce((a, b) => a + b, 0));
+  // Insert widened side-bay tiles inside the main isometric grid right before </g></g><g transform="translate(980
+  svg = svg.replace(
+    '</g></g><g transform="translate(980',
+    `</g>${bayTiles.join('')}</g><g transform="translate(980`
+  );
 
-  return { contribs, stars, currentStreak, grid, recentWeeks };
+  // Lock contribution towers at their real peak live heights so jumping feet never hover over shrinking bars,
+  // AND strip heavy full-scene bar redraws so the animated GIF compresses to ~1.5-2.2 MB smoothly!
+  svg = svg.replace(/<animateTransform attributeName="transform" type="translate" values="[^"]+" keyTimes="[^"]+" dur="5\.5s"[^>]*><\/animateTransform>/g, '');
+  svg = svg.replace(/<animate attributeName="height" values="[^"]+" keyTimes="[^"]+" dur="5\.5s"[^>]*><\/animate>/g, '');
+
+  // Pick 3 real live active green blocks in the middle stretch (w=23..33, d>=1) to jump on!
+  const midActive = tiles.filter((t) => t.w >= 23 && t.w <= 33 && t.d >= 1 && t.lvl > 0);
+  // Pick spaced jump targets (or fallback flat center tiles if zero commits in that slice)
+  const pickTarget = (wMin, wMax, fallbackW, fallbackD) => {
+    const cands = midActive.filter((t) => t.w >= wMin && t.w <= wMax);
+    if (cands.length > 0) {
+      cands.sort((a, b) => b.dh - a.dh);
+      return cands[0];
+    }
+    return { w: fallbackW, d: fallbackD, dh: 0 };
+  };
+
+  const hop1 = pickTarget(23, 27, 25, 2);
+  const hop2 = pickTarget(28, 30, 29, 3);
+  const hop3 = pickTarget(31, 33, 32, 3);
+
+  return { svg, tiles, hopTargets: [hop1, hop2, hop3] };
 }
 
-const live = loadLiveGithubData();
-console.log('Loaded live GitHub 3D data:', {
-  contribs: live.contribs,
-  stars: live.stars,
-  streak: live.currentStreak,
-  cols: live.grid.length,
-  sparkBars: live.recentWeeks.length,
-});
+const { svg: extendedSvg, tiles, hopTargets } = prepareExtendedSvg();
+console.log('Prepared original 3D Octocat + widened side bay. Jump targets on real green bars:', hopTargets.map(t => ({ w: t.w, d: t.d, lvl: t.lvl, dh: +t.dh.toFixed(1) })));
 
-// Download Three.js r128 once to scratch/cache if offline fallback needed
+// Cache Three.js locally during render, clean after
 let threeCode = '';
 const threeCache = path.resolve('.github/scripts/.three.min.js');
 if (fs.existsSync(threeCache)) {
@@ -108,229 +124,167 @@ if (fs.existsSync(threeCache)) {
   fs.writeFileSync(threeCache, threeCode, 'utf8');
 }
 
-const WIDTH = 820;
-const HEIGHT = 460;
-const DURATION = 7.5; // seconds seamless loop
-const FPS = 16;
-const TOTAL_FRAMES = Math.round(DURATION * FPS); // 120 frames -> light & smooth!
+// Output dimensions matching clean full-width crisp GitHub bento card (< 2 MB!)
+const SVG_W = 1280;
+const SVG_H = 850;
+const OUT_W = 880;
+const OUT_H = 584; // exact 1280:850 aspect ratio!
+const DURATION = 8.0; // seconds seamless loop
+const FPS = 15;
+const TOTAL_FRAMES = Math.round(DURATION * FPS); // 120 frames
+
+const svgDataUri = 'data:image/svg+xml;base64,' + Buffer.from(extendedSvg, 'utf8').toString('base64');
 
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; padding: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; background: #151515; }
-  canvas { display: block; width: ${WIDTH}px; height: ${HEIGHT}px; }
+  html, body { margin: 0; padding: 0; width: ${SVG_W}px; height: ${SVG_H}px; overflow: hidden; background: #151515; position: relative; }
+  #bgSvg { position: absolute; inset: 0; width: ${SVG_W}px; height: ${SVG_H}px; display: block; }
+  #c { position: absolute; inset: 0; width: ${SVG_W}px; height: ${SVG_H}px; display: block; pointer-events: none; }
 </style>
 </head>
 <body>
-<canvas id="c" width="${WIDTH}" height="${HEIGHT}"></canvas>
+<img id="bgSvg" src="${svgDataUri}" width="${SVG_W}" height="${SVG_H}" />
+<canvas id="c" width="${SVG_W}" height="${SVG_H}"></canvas>
 <script>${threeCode}</script>
 <script>
 (function(){
-  const LIVE = ${JSON.stringify(live)};
-  const W = ${WIDTH}, H = ${HEIGHT}, DUR = ${DURATION};
+  const TILES = ${JSON.stringify(tiles.map(t => ({ w: t.w, d: t.d, dh: t.dh })))};
+  const HOPS = ${JSON.stringify(hopTargets.map(t => ({ w: t.w, d: t.d, dh: t.dh })))};
+  const W = ${SVG_W}, H = ${SVG_H}, DUR = ${DURATION};
   const T = THREE, cv = document.getElementById('c');
-  const renderer = new T.WebGLRenderer({ antialias: true, canvas: cv, preserveDrawingBuffer: true });
+
+  // Transparent WebGL canvas layered seamlessly over the exact SVG scene!
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, canvas: cv, preserveDrawingBuffer: true });
   renderer.setSize(W, H, false);
   renderer.setPixelRatio(1);
+  renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
 
   const scene = new T.Scene();
-  scene.background = new T.Color(0x151515);
 
-  const cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-  const aspect = W / H;
-  const zoom = 3.95;
-  cam.left = -zoom * aspect;
-  cam.right = zoom * aspect;
-  cam.top = zoom;
-  cam.bottom = -zoom;
+  // EXACT 30-degree Isometric Projection calibrated to profile-night-green.svg!
+  // SVG tile (w, d) top center = (158 + (w-d)*20, 154.18 + (w+d)*11.547).
+  // Wait: SVG center (640, 425) maps to w+d -> (425-154.18)/11.547 = 23.453, w-d -> (640-158)/20 = 24.1
+  // => Origin at SVG center: w0 = 23.777, d0 = -0.323.
+  // In Three.js world units, let (X = w - w0, Z = d - d0, Y = svgElevationPx / 23.094).
+  // At az = PI/4, el = atan(sqrt(0.5)) = 0.6154797:
+  // Half vertical orthographic span hh = (850 / 2) * (sqrt(0.5) / 20) = 15.0260!
+  // Half horizontal hw = (1280 / 2) * (sqrt(0.5) / 20) = 22.6274!
+  const W0 = 23.777, D0 = -0.323, PX_PER_Y = 23.094;
+  const hh = 15.0260, hw = hh * (W / H);
+  const cam = new T.OrthographicCamera(-hw, hw, hh, -hh, 0.1, 140);
+  const az = Math.PI / 4, el = Math.atan(Math.SQRT1_2);
+  cam.position.set(Math.sin(az) * Math.cos(el) * 50, Math.sin(el) * 50, Math.cos(az) * Math.cos(el) * 50);
+  cam.lookAt(0, 0, 0);
   cam.updateProjectionMatrix();
 
-  const tgt = new T.Vector3(0.15, 1.05, 0.05);
-  function setCam() {
-    // Fixed isometric angle maximizes GIF frame-diff compression (~3.5x smaller & zero lag)
-    const az = Math.PI / 4;
-    const el = 0.56;
-    cam.position.set(
-      tgt.x + Math.sin(az) * Math.cos(el) * 24,
-      tgt.y + Math.sin(el) * 24,
-      tgt.z + Math.cos(az) * Math.cos(el) * 24
-    );
-    cam.lookAt(tgt);
-  }
-  setCam();
+  const toWorldX = (w) => w - W0;
+  const toWorldZ = (d) => d - D0;
+  const toWorldY = (dhPx) => dhPx / PX_PER_Y;
 
-  /* Lighting matching dark monochrome-green vibe */
-  scene.add(new T.HemisphereLight(0x9fb8e0, 0x101418, 0.65));
-  const key = new T.DirectionalLight(0xdbeafe, 1.05);
-  key.position.set(-5.5, 10, 4.5);
+  /* Isometric Lighting & Real Shadows onto invisible SVG floor/bar proxies */
+  scene.add(new T.HemisphereLight(0xd0e2ff, 0x1e222a, 1.05));
+  const key = new T.DirectionalLight(0xffffff, 1.35);
+  key.position.set(-8, 18, 9);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
-  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
+  Object.assign(key.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 60 });
   key.shadow.bias = -0.0005;
   scene.add(key);
-  const rim = new T.DirectionalLight(0x60a5fa, 0.8);
-  rim.position.set(5, 4.5, -7);
+  const rim = new T.DirectionalLight(0x39d353, 0.75);
+  rim.position.set(10, 6, -10);
   scene.add(rim);
-  const bounce = new T.PointLight(0x39d353, 0.9, 10);
-  bounce.position.set(-0.8, 1.4, -2.0);
-  scene.add(bounce);
 
-  /* Isometric Platform + Real Live Contribution Towers */
+  // Invisible shadow-catcher proxies matching SVG floor, widened side bay (w=20..26, d=7..10), and active green pillars!
+  const shadowMat = new T.ShadowMaterial({ opacity: 0.42 });
+  for (let w = 14; w <= 42; w++) {
+    for (let d = 0; d <= (w >= 20 && w <= 26 ? 10 : 6); d++) {
+      const f = new T.Mesh(new T.BoxGeometry(0.95, 0.1, 0.95), shadowMat);
+      f.position.set(toWorldX(w), -0.05, toWorldZ(d));
+      f.receiveShadow = true;
+      scene.add(f);
+    }
+  }
+  for (const t of TILES) {
+    if (t.w >= 14 && t.w <= 42 && t.dh > 2) {
+      const bh = toWorldY(t.dh);
+      const b = new T.Mesh(new T.BoxGeometry(0.92, bh, 0.92), shadowMat);
+      b.position.set(toWorldX(t.w), bh / 2, toWorldZ(t.d));
+      b.receiveShadow = true;
+      scene.add(b);
+    }
+  }
+
+  /* Desk, Stool & Glowing Laptop placed cleanly on the widened side bay (w=22.6, d=8.35) */
+  const propGroup = new T.Group();
+  const PROP_SCALE = 2.05;
+  propGroup.scale.setScalar(PROP_SCALE);
+  propGroup.position.set(toWorldX(22.6), 0, toWorldZ(8.35));
+  // Face northeast toward the diagonal contribution path (-Z direction = facing back toward w-strip!)
+  propGroup.rotation.y = Math.PI;
+  scene.add(propGroup);
+
   const M = (c, r = 0.8, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-  const P = 0.92;
-  const COLS = 13; // x from -6..6
-  const ROWS = 9;  // z from -4..4
-  const HALF_C = (COLS - 1) / 2;
-  const HALF_R = (ROWS - 1) / 2;
-
-  const towerMeshes = [];
-  const greens = [0x0e4429, 0x006d32, 0x26a641, 0x39d353];
-
-  for (let i = -HALF_C; i <= HALF_C; i++) {
-    for (let j = -HALF_R; j <= HALF_R; j++) {
-      const tile = new T.Mesh(
-        new T.BoxGeometry(P - 0.05, 0.12, P - 0.05),
-        M((i + j) % 2 ? 0x272a31 : 0x30343d, 0.88)
-      );
-      tile.position.set(i * P, -0.06, j * P);
-      tile.receiveShadow = true;
-      scene.add(tile);
-
-      // Rear terrace (j <= -2) + outer left edge columns display real GitHub contribution data
-      const colIdx = i + HALF_C;
-      if (j <= -2) {
-        const rowIdx = j + HALF_R; // 0..2
-        const lvl = LIVE.grid[colIdx] ? (LIVE.grid[colIdx][rowIdx] || 0) : 0;
-        if (lvl > 0) {
-          const baseH = 0.24 + lvl * 0.34;
-          const b = new T.Mesh(
-            new T.BoxGeometry(0.76, baseH, 0.76),
-            M(greens[Math.min(3, lvl - 1)], 0.45, 0.08)
-          );
-          b.position.set(i * P, baseH / 2, j * P);
-          b.castShadow = b.receiveShadow = true;
-          scene.add(b);
-          towerMeshes.push({ mesh: b, baseH, phase: colIdx * 0.5 + rowIdx * 0.7 });
-        }
-      }
-    }
-  }
-  const slab = new T.Mesh(
-    new T.BoxGeometry(P * COLS + 0.26, 0.32, P * ROWS + 0.26),
-    M(0x1b1d23, 0.95)
-  );
-  slab.position.y = -0.28;
-  slab.receiveShadow = true;
-  scene.add(slab);
-
-  /* Canvas Textures: Live Dashboard & Laptop IDE Screen */
-  function canvasTex(w, h, fn) {
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    fn(c.getContext('2d'));
-    const tx = new T.CanvasTexture(c);
-    tx.anisotropy = 4;
-    return tx;
-  }
-
-  const dashTex = canvasTex(720, 400, (g) => {
-    g.fillStyle = '#0d1117';
-    g.fillRect(0, 0, 720, 400);
-    g.strokeStyle = '#39d353';
-    g.lineWidth = 5;
-    g.strokeRect(2.5, 2.5, 715, 395);
-
-    g.fillStyle = '#8b949e';
-    g.font = 'bold 21px "Segoe UI", sans-serif';
-    g.fillText('ardenpratamamaskuri404 · live contributions', 28, 44);
-
-    g.fillStyle = '#fafafa';
-    g.font = '800 66px "Segoe UI", sans-serif';
-    g.fillText(Number(LIVE.contribs).toLocaleString('en-US'), 28, 120);
-
-    g.fillStyle = '#39d353';
-    g.font = 'bold 23px "Segoe UI", sans-serif';
-    g.fillText('contributions (last 12 months)  ·  ' + LIVE.stars + ' stars  ·  ' + LIVE.currentStreak + 'd streak', 28, 158);
-
-    const bars = LIVE.recentWeeks;
-    const maxB = Math.max(1, ...bars);
-    const cols = ['#0e4429', '#006d32', '#26a641', '#39d353'];
-    for (let i = 0; i < bars.length; i++) {
-      const ratio = bars[i] / maxB;
-      const bh = Math.max(16, Math.round(18 + ratio * 155));
-      const ci = Math.min(3, Math.floor(ratio * 3.9));
-      g.fillStyle = cols[ci];
-      g.fillRect(28 + i * 25.5, 365 - bh, 19, bh);
-    }
-  });
-
-  const panel = new T.Mesh(
-    new T.PlaneGeometry(2.65, 1.48),
-    new T.MeshBasicMaterial({ map: dashTex })
-  );
-  panel.position.set(-1.35, 2.42, -1.35);
-  panel.rotation.y = 0.12;
-  scene.add(panel);
-
-  /* Desk, Stool & Laptop */
-  const desk = new T.Group();
-  scene.add(desk);
-  const dm = M(0x2b2d32, 0.7);
-  const top = new T.Mesh(new T.BoxGeometry(1.4, 0.05, 0.8), dm);
-  top.position.set(2.35, 0.715, 0.95);
-  top.castShadow = top.receiveShadow = true;
-  desk.add(top);
-  [[-0.62, -0.35], [0.62, -0.35], [-0.62, 0.35], [0.62, 0.35]].forEach((p) => {
+  const dm = M(0x2d3038, 0.65);
+  const deskTop = new T.Mesh(new T.BoxGeometry(1.38, 0.05, 0.78), dm);
+  deskTop.position.set(0, 0.715, 0.25);
+  deskTop.castShadow = deskTop.receiveShadow = true;
+  propGroup.add(deskTop);
+  [[-0.6, -0.32], [0.6, -0.32], [-0.6, 0.32], [0.6, 0.32]].forEach((p) => {
     const l = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.69), dm);
-    l.position.set(2.35 + p[0], 0.345, 0.95 + p[1]);
+    l.position.set(p[0], 0.345, 0.25 + p[1]);
     l.castShadow = true;
-    desk.add(l);
+    propGroup.add(l);
   });
 
-  const stoolM = M(0x202226, 0.6);
+  const stoolM = M(0x22252b, 0.55);
   const seat = new T.Mesh(new T.CylinderGeometry(0.24, 0.22, 0.05, 24), stoolM);
-  seat.position.set(2.35, 0.395, 1.72);
+  seat.position.set(0, 0.395, -0.46);
   seat.castShadow = true;
-  scene.add(seat);
+  propGroup.add(seat);
   const stem = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.37), stoolM);
-  stem.position.set(2.35, 0.19, 1.72);
-  scene.add(stem);
+  stem.position.set(0, 0.19, -0.46);
+  propGroup.add(stem);
   const sb = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.03, 24), stoolM);
-  sb.position.set(2.35, 0.015, 1.72);
-  scene.add(sb);
+  sb.position.set(0, 0.015, -0.46);
+  propGroup.add(sb);
 
+  // Laptop sitting on desk
   const lap = new T.Group();
-  lap.position.set(2.35, 0.74, 1.13);
-  desk.add(lap);
-  const lb = new T.Mesh(new T.BoxGeometry(0.52, 0.02, 0.34), M(0x8d9096, 0.4, 0.6));
+  lap.position.set(0, 0.74, 0.14);
+  propGroup.add(lap);
+  const lb = new T.Mesh(new T.BoxGeometry(0.52, 0.02, 0.34), M(0x9ca3af, 0.35, 0.6));
   lb.position.y = 0.01;
   lb.castShadow = true;
   lap.add(lb);
-  const scrTex = canvasTex(256, 160, (g) => {
-    g.fillStyle = '#0d1117';
-    g.fillRect(0, 0, 256, 160);
-    const c = ['#39d353', '#38bdf8', '#e6edf3', '#fbbf24'];
-    for (let i = 0; i < 10; i++) {
-      g.fillStyle = c[i % 4];
-      g.fillRect(14 + (i % 3) * 18, 14 + i * 14, 40 + ((i * 37) % 110), 6);
-    }
-  });
+
+  const scrCanvas = document.createElement('canvas');
+  scrCanvas.width = 256; scrCanvas.height = 160;
+  const g = scrCanvas.getContext('2d');
+  g.fillStyle = '#0d1117'; g.fillRect(0, 0, 256, 160);
+  const scols = ['#39d353', '#38bdf8', '#fafafa', '#fbbf24'];
+  for (let i = 0; i < 10; i++) {
+    g.fillStyle = scols[i % 4];
+    g.fillRect(14 + (i % 3) * 18, 14 + i * 14, 42 + ((i * 37) % 115), 6);
+  }
+  const scrTex = new T.CanvasTexture(scrCanvas);
   const lh = new T.Group();
-  lh.position.set(0, 0.02, -0.17);
-  lh.rotation.x = -0.28;
+  lh.position.set(0, 0.02, 0.16);
+  lh.rotation.x = 0.30;
   lap.add(lh);
-  const ls = new T.Mesh(new T.BoxGeometry(0.52, 0.34, 0.015), M(0x8d9096, 0.4, 0.6));
+  const ls = new T.Mesh(new T.BoxGeometry(0.52, 0.34, 0.015), M(0x9ca3af, 0.35, 0.6));
   ls.position.y = 0.17;
   lh.add(ls);
-  const lsc = new T.Mesh(new T.PlaneGeometry(0.47, 0.29), new T.MeshBasicMaterial({ map: scrTex }));
-  lsc.position.set(0, 0.17, 0.009);
+  const lsc = new T.Mesh(new T.PlaneGeometry(0.47, 0.29), new T.MeshBasicMaterial({ map: scrTex, side: T.DoubleSide }));
+  lsc.position.set(0, 0.17, -0.009);
+  lsc.rotation.y = Math.PI;
   lh.add(lsc);
 
-  /* Exact Character Rig ("The Quiet Architect") */
+  /* Exact Character Rig ("The Quiet Architect") scaled cleanly to match widened path */
   const mats = {
     shirt: M(0x1d1d21, 0.95), pants: M(0x3a3d42, 0.85), cuff: M(0x4b4e55, 0.85),
     skin: M(0xd2a07e, 0.7), hair: M(0x0b0b0c, 0.55), shoe: M(0x0c0c0d, 0.35),
@@ -344,6 +298,7 @@ const html = `<!DOCTYPE html>
   const sph = (r, w = 22, h = 16) => new T.SphereGeometry(r, w, h);
 
   const root = new T.Group();
+  root.scale.setScalar(PROP_SCALE);
   scene.add(root);
   const hips = J('Hips', root, 0, 0.95, 0);
   mesh(cyl(0.19, 0.2, 0.2, 22), mats.pants, hips, 0, -0.02, 0, 1, 1, 0.72);
@@ -370,7 +325,7 @@ const html = `<!DOCTYPE html>
   [1, -1].forEach((s) => {
     mesh(new T.BoxGeometry(0.09, 0.014, 0.015), mats.hair, face, s * 0.105, 0.098, 0.285).rotation.z = -s * 0.08;
     mesh(new T.TorusGeometry(0.075, 0.01, 8, 28), mats.frame, face, s * 0.105, 0.03, 0.292, 1.15, 0.9, 1);
-    mesh(new T.CircleGeometry(0.074, 24), new T.MeshBasicMaterial({ color: 0x39d353, transparent: true, opacity: 0.14 }), face, s * 0.105, 0.03, 0.289, 1.15, 0.9, 1);
+    mesh(new T.CircleGeometry(0.074, 24), new T.MeshBasicMaterial({ color: 0x39d353, transparent: true, opacity: 0.18 }), face, s * 0.105, 0.03, 0.289, 1.15, 0.9, 1);
     mesh(new T.BoxGeometry(0.01, 0.01, 0.305), mats.frame, face, s * 0.238, 0.035, 0.145).rotation.y = -s * 0.317;
   });
   const sm = mesh(new T.TorusGeometry(0.055, 0.007, 6, 18, Math.PI * 0.7), M(0x8a4f43, 0.6), face, 0, -0.075, 0.283);
@@ -410,126 +365,133 @@ const html = `<!DOCTYPE html>
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smoothstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
 
-  function jumpWindow(u, a, b, maxH) {
-    if (u <= a || u >= b) return { y: 0, air: 0 };
-    const p = (u - a) / (b - a);
-    const y = 4 * p * (1 - p) * maxH;
-    const air = Math.sin(p * Math.PI);
-    return { y, air };
+  // Seat exact SVG->World coords (matches stool at propGroup (0,0,-0.46*PROP_SCALE) where propGroup is rotated PI -> world +0.46*1.9 in Z!)
+  const stoolW = 22.6;
+  const stoolD = 8.35 + 0.46 * PROP_SCALE;
+  const edgeW = 24.0, edgeD = 5.4;
+  const h1 = HOPS[0], h2 = HOPS[1], h3 = HOPS[2];
+  const y1 = toWorldY(h1.dh), y2 = toWorldY(h2.dh), y3 = toWorldY(h3.dh);
+
+  function hopSegment(u, a, b, fromW, fromD, fromY, toW, toD, toY, arcH) {
+    const p = smoothstep(a, b, u);
+    const lin = clamp((u - a) / (b - a), 0, 1);
+    const w = lerp(fromW, toW, lin);
+    const d = lerp(fromD, toD, lin);
+    const base = lerp(fromY, toY, lin);
+    const y = base + 4 * lin * (1 - lin) * arcH;
+    const air = Math.sin(lin * Math.PI);
+    const yaw = Math.atan2(toWorldX(toW) - toWorldX(fromW), toWorldZ(toD) - toWorldZ(fromD));
+    return { w, d, y, air, yaw };
   }
 
-  /* Deterministic frame-exact state evaluator (periodic over t in [0, DUR]) */
+  /* Full 8s Playful Closed Loop: Sit & Type -> Hop out onto Live Green Blocks -> Spin/Play -> Hop back & Sit! */
   window.renderAt = function(t) {
-    const u = ((t % DUR) + DUR) % DUR / DUR; // [0, 1)
+    const u = (((t % DUR) + DUR) % DUR) / DUR;
 
-    // Smooth closed path:
-    // 0.00..0.24: Walk & double-jump from (-2.6, 1.5) -> (-1.1, 1.0)
-    // 0.24..0.42: Inspect floating dashboard + celebratory hop at (-1.1, 1.0)
-    // 0.42..0.60: Walk-hop over to stool (2.35, 1.72)
-    // 0.60..0.80: Sit & Type energetically on laptop at (2.35, 1.72)
-    // 0.80..1.00: Stand up & hop-run back to (-2.6, 1.5)
-    let px = -2.6, pz = 1.5, yaw = 1.05, walkSpeed = 0, sit = 0, typ = 0, dash = 0;
+    let pw = stoolW, pd = stoolD, py = 0, yaw = 0, walkSpeed = 0, sit = 0, typ = 0, air = 0;
 
-    if (u < 0.24) {
-      const k = smoothstep(0.0, 0.24, u);
-      px = lerp(-2.6, -1.1, k);
-      pz = lerp(1.5, 1.0, k) + Math.sin(k * Math.PI) * 0.45;
-      yaw = lerp(1.15, Math.PI, smoothstep(0.18, 0.24, u));
-      walkSpeed = 1.0;
-    } else if (u < 0.42) {
-      px = -1.1; pz = 1.0; yaw = Math.PI;
-      dash = Math.sin(clamp((u - 0.24) / 0.18, 0, 1) * Math.PI);
-    } else if (u < 0.60) {
-      const k = smoothstep(0.42, 0.60, u);
-      px = lerp(-1.1, 2.35, k);
-      pz = lerp(1.0, 1.72, k) + Math.sin(k * Math.PI) * 0.55;
-      yaw = lerp(1.38, Math.PI, smoothstep(0.54, 0.60, u));
-      walkSpeed = 1.0;
-    } else if (u < 0.80) {
-      px = 2.35; pz = 1.72; yaw = Math.PI;
-      sit = smoothstep(0.60, 0.64, u) * (1 - smoothstep(0.76, 0.80, u));
-      typ = smoothstep(0.63, 0.66, u) * (1 - smoothstep(0.75, 0.78, u));
+    if (u < 0.22) {
+      // Phase 1: Seated at his laptop on the widened side bay, typing code energetically
+      pw = stoolW; pd = stoolD; py = 0; yaw = Math.PI;
+      sit = 1 - smoothstep(0.18, 0.22, u);
+      typ = 1 - smoothstep(0.16, 0.20, u);
+    } else if (u < 0.34) {
+      // Phase 2: Walks & hops from side laptop bay onto middle contribution path
+      const seg = hopSegment(u, 0.22, 0.34, stoolW, stoolD, 0, edgeW, edgeD, 0, 0.85);
+      pw = seg.w; pd = seg.d; py = seg.y; yaw = seg.yaw; air = seg.air;
+      walkSpeed = 1;
+    } else if (u < 0.45) {
+      // Phase 3: Jumps directly onto REAL live green block #1!
+      const seg = hopSegment(u, 0.34, 0.45, edgeW, edgeD, 0, h1.w, h1.d, y1, 1.35);
+      pw = seg.w; pd = seg.d; py = seg.y; yaw = seg.yaw; air = seg.air;
+    } else if (u < 0.56) {
+      // Phase 4: Leaps onto REAL live green block #2!
+      const seg = hopSegment(u, 0.45, 0.56, h1.w, h1.d, y1, h2.w, h2.d, y2, 1.45);
+      pw = seg.w; pd = seg.d; py = seg.y; yaw = seg.yaw; air = seg.air;
+    } else if (u < 0.67) {
+      // Phase 5: Leaps onto REAL live green block #3!
+      const seg = hopSegment(u, 0.56, 0.67, h2.w, h2.d, y2, h3.w, h3.d, y3, 1.45);
+      pw = seg.w; pd = seg.d; py = seg.y; yaw = seg.yaw; air = seg.air;
+    } else if (u < 0.77) {
+      // Phase 6: Playful joyful spin & celebratory bounce on top of the green block!
+      pw = h3.w; pd = h3.d;
+      const p = (u - 0.67) / 0.10;
+      py = y3 + 4 * p * (1 - p) * 0.9;
+      air = Math.sin(p * Math.PI);
+      yaw = -1.2 + p * Math.PI * 2;
+    } else if (u < 0.92) {
+      // Phase 7: Big athletic leap back across the middle to the widened laptop bay!
+      const midU = clamp((u - 0.77) / 0.15, 0, 1);
+      if (midU < 0.5) {
+        const s1 = hopSegment(midU, 0, 0.5, h3.w, h3.d, y3, edgeW, edgeD, 0, 1.5);
+        pw = s1.w; pd = s1.d; py = s1.y; yaw = s1.yaw; air = s1.air;
+      } else {
+        const s2 = hopSegment(midU, 0.5, 1.0, edgeW, edgeD, 0, stoolW, stoolD, 0, 1.1);
+        pw = s2.w; pd = s2.d; py = s2.y; yaw = s2.yaw; air = s2.air;
+      }
     } else {
-      const k = smoothstep(0.80, 1.00, u);
-      px = lerp(2.35, -2.6, k);
-      pz = lerp(1.72, 1.5, k) + Math.sin(k * Math.PI) * 0.75;
-      yaw = lerp(-1.55, 1.05, smoothstep(0.94, 1.00, u));
-      walkSpeed = 1.0;
+      // Phase 8: Turns smoothly toward laptop & sits down seamlessly back to u=0!
+      pw = stoolW; pd = stoolD; py = 0;
+      const k = smoothstep(0.92, 0.98, u);
+      yaw = lerp(-2.2, Math.PI, k);
+      sit = smoothstep(0.94, 0.99, u);
+      typ = smoothstep(0.96, 1.00, u);
     }
 
-    // Playful jumps along the route
-    const j1 = jumpWindow(u, 0.03, 0.11, 0.75);
-    const j2 = jumpWindow(u, 0.13, 0.22, 0.85);
-    const j3 = jumpWindow(u, 0.31, 0.40, 0.72); // Happy cheer jump by dashboard!
-    const j4 = jumpWindow(u, 0.45, 0.55, 0.88); // Big leap across center toward desk!
-    const j5 = jumpWindow(u, 0.83, 0.93, 0.92); // Big energetic jump back across grid!
-    const jumpY = j1.y + j2.y + j3.y + j4.y + j5.y;
-    const air = clamp(j1.air + j2.air + j3.air + j4.air + j5.air, 0, 1);
-
-    root.position.set(px, jumpY, pz);
+    root.position.set(toWorldX(pw), py, toWorldZ(pd));
     root.rotation.y = yaw;
 
-    const ph = t * 8.5;
+    const ph = t * 9.0;
     const amp = walkSpeed * (1 - sit) * (1 - air * 0.7);
     const s = Math.sin(ph), c = Math.cos(ph), sw = 0.65 * amp;
 
-    // Legs: walking stride + sit + athletic mid-air knee tuck!
+    // Legs: stride -> sit -> mid-air knee tuck!
     let lHp = lerp(s * sw, -1.5, sit);
     let rHp = lerp(-s * sw, -1.5, sit);
     let lKn = lerp(Math.max(0, -c) * 0.95 * amp, 1.5, sit);
     let rKn = lerp(Math.max(0, c) * 0.95 * amp, 1.5, sit);
-    lHp = lerp(lHp, -0.75, air);
-    rHp = lerp(rHp, -0.55, air);
-    lKn = lerp(lKn, 1.05, air);
-    rKn = lerp(rKn, 0.85, air);
+    lHp = lerp(lHp, -0.82, air); rHp = lerp(rHp, -0.60, air);
+    lKn = lerp(lKn, 1.15, air);  rKn = lerp(rKn, 0.92, air);
     R.L.hp.rotation.x = lHp; R.R.hp.rotation.x = rHp;
     R.L.kn.rotation.x = lKn; R.R.kn.rotation.x = rKn;
     hips.position.y = lerp(0.95 + Math.abs(c) * 0.03 * amp, 0.51, sit);
 
-    // Arms: idle -> gait -> sit -> typing -> lookDashboard -> mid-air jump arms up!
+    // Arms: typing -> stride -> mid-air joyful jump pose
     const k1 = Math.sin(t * 24) * 0.07, k2 = Math.sin(t * 24 + 2.1) * 0.07;
     let a = [0, 0.09, -0.12, 0, -0.09, -0.12];
     const gait = [-s * 0.55, 0.06, -0.35, s * 0.55, -0.06, -0.35];
     a = a.map((v, i) => lerp(v, gait[i], amp));
     const sitA = [-0.2, 0.05, -0.9, -0.2, -0.05, -0.9];
     const typA = [-0.45, -0.18, -1.22 + k1, -0.45, 0.18, -1.22 + k2];
-    const dashA = [-0.1, 0.05, -0.45, -1.35, -0.25, -0.35];
-    const jumpA = [-1.45, 0.45, -0.65, -1.45, -0.45, -0.65];
+    const jumpA = [-1.5, 0.45, -0.65, -1.5, -0.45, -0.65];
     a = a.map((v, i) => lerp(v, sitA[i], sit));
     a = a.map((v, i) => lerp(v, typA[i], typ));
-    a = a.map((v, i) => lerp(v, dashA[i], dash));
     a = a.map((v, i) => lerp(v, jumpA[i], air));
     R.L.sh.rotation.set(a[0], 0, a[1]); R.L.el.rotation.x = a[2];
     R.R.sh.rotation.set(a[3], 0, a[4]); R.R.el.rotation.x = a[5];
 
-    const calm = (1 - sit) * (1 - amp) * (1 - air);
-    hips.rotation.z = Math.sin(t * 1.5) * 0.02 * calm;
-    spine.rotation.z = -hips.rotation.z * 1.5;
     spine.rotation.x = lerp(lerp(0, -0.03, sit), 0.1, typ) + air * 0.12;
-    spine.scale.y = 1 + Math.sin(t * 2 * Math.PI / DUR * 2) * 0.015;
+    head.rotation.set(lerp(lerp(0, 0.1, sit), 0.34, typ), 0, 0);
 
-    let hx = Math.sin(t * Math.PI / 2) * 0.03;
-    let hy = Math.sin(t * Math.PI / 4) * 0.25 * calm * (1 - dash);
-    hx = lerp(hx, 0.1, sit);
-    hx = lerp(hx, 0.34, typ);
-    hx = lerp(hx, -0.24, dash);
-    head.rotation.set(hx, hy, 0);
-
-    const blinkP = (t % 4.0);
+    const blinkP = t % 4.0;
     const bl = blinkP < 0.16 ? 1 - Math.sin((blinkP / 0.16) * Math.PI) * 0.9 : 1;
     eyes.forEach((e) => { e.scale.y = 1.2 * bl; });
 
-    // Subtle 3D floating dashboard & contribution tower pulse
-    const uWave = (2 * Math.PI * t) / DUR;
-    panel.position.y = 2.42 + Math.sin(uWave) * 0.06;
-    bounce.intensity = 0.8 + Math.sin(uWave * 2) * 0.12;
-    for (const tw of towerMeshes) {
-      const scY = 1 + 0.12 * Math.sin(uWave + tw.phase);
-      tw.mesh.scale.y = scY;
-      tw.mesh.position.y = (tw.baseH * scY) / 2;
-    }
-
     renderer.render(scene, cam);
+  };
+
+  const comp = document.createElement('canvas');
+  comp.width = ${OUT_W}; comp.height = ${OUT_H};
+  const compCtx = comp.getContext('2d', { alpha: false });
+  const bgImg = document.getElementById('bgSvg');
+
+  window.captureFrame = function(t) {
+    window.renderAt(t);
+    compCtx.fillStyle = '#151515';
+    compCtx.fillRect(0, 0, ${OUT_W}, ${OUT_H});
+    compCtx.drawImage(bgImg, 0, 0, ${OUT_W}, ${OUT_H});
+    compCtx.drawImage(cv, 0, 0, ${OUT_W}, ${OUT_H});
+    return comp.toDataURL('image/png').split(',')[1];
   };
 
   window.renderAt(0);
@@ -552,31 +514,30 @@ const browser = await puppeteer.launch({
 
 try {
   const page = await browser.newPage();
-  await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
+  await page.setViewport({ width: SVG_W, height: SVG_H, deviceScaleFactor: 1 });
   await page.goto('file:///' + htmlFile.replace(/\\/g, '/'), { waitUntil: 'load', timeout: 30000 });
-  await page.waitForFunction(() => typeof window.renderAt === 'function');
+  await page.waitForFunction(() => typeof window.captureFrame === 'function');
+  await page.waitForFunction(() => document.getElementById('bgSvg').complete);
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 1200)));
 
   for (let i = 0; i < TOTAL_FRAMES; i++) {
     const t = (i / TOTAL_FRAMES) * DURATION;
-    const b64 = await page.evaluate((time) => {
-      window.renderAt(time);
-      return document.getElementById('c').toDataURL('image/png').split(',')[1];
-    }, t);
+    const b64 = await page.evaluate((time) => window.captureFrame(time), t);
     fs.writeFileSync(path.join(tmpDir, `f_${String(i).padStart(4, '0')}.png`), Buffer.from(b64, 'base64'));
+    if ((i + 1) % 30 === 0) console.log(`Rendered frame ${i + 1}/${TOTAL_FRAMES}`);
   }
 } finally {
   await browser.close();
 }
 
-// Save 4 keyframe preview grid in scratch for visual inspection before cleaning up
 try {
   execFileSync(ffmpegBin, [
     '-y',
     '-i', path.join(tmpDir, 'f_0010.png'),
-    '-i', path.join(tmpDir, 'f_0042.png'),
-    '-i', path.join(tmpDir, 'f_0082.png'),
-    '-i', path.join(tmpDir, 'f_0105.png'),
-    '-filter_complex', '[0:v][1:v]hstack[top];[2:v][3:v]hstack[bot];[top][bot]vstack,scale=1040:-1',
+    '-i', path.join(tmpDir, 'f_0046.png'),
+    '-i', path.join(tmpDir, 'f_0076.png'),
+    '-i', path.join(tmpDir, 'f_0096.png'),
+    '-filter_complex', '[0:v][1:v]hstack[top];[2:v][3:v]hstack[bot];[top][bot]vstack,scale=1120:-1',
     'C:\\Users\\ASUS\\.gemini\\antigravity\\brain\\f2caa20c-bfc0-4be2-8cbe-d8bdf84b5e04\\scratch\\architect-keyframes.png',
   ], { stdio: 'ignore' });
 } catch {}
