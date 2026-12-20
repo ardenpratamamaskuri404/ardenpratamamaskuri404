@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const STATS_URL =
-  'https://github-readme-stats.shion.dev/api?username=ardenpratamamaskuri404&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&cache_seconds=1800';
-const STREAK_URL = 'https://streak-stats.demolab.com/?user=ardenpratamamaskuri404';
+const USERNAME = 'ardenpratamamaskuri404';
+const STATS_URLS = [
+  `https://github-readme-stats.shion.dev/api?username=${USERNAME}&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&cache_seconds=1800`,
+  `https://github-readme-stats.vercel.app/api?username=${USERNAME}&show_icons=true&count_private=true&show=prs_merged,prs_merged_percentage&cache_seconds=1800`,
+];
+const STREAK_URL = `https://streak-stats.demolab.com/?user=${USERNAME}`;
 
 const esc = (s) =>
   String(s)
@@ -12,12 +15,19 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-async function fetchStatsData() {
-  const res = await fetch(STATS_URL);
-  const svg = await res.text();
-  if (!res.ok || svg.includes('Something went wrong')) {
-    throw new Error(`Stats fetch failed: ${res.status}`);
+async function fetchTextWithTimeout(url, ms = 9000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, text };
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+function parseStatsSvg(svg) {
   const texts = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1].trim());
   const valAfter = (prefix, fallback = '0') => {
     const idx = texts.findIndex((t) => t.startsWith(prefix));
@@ -37,12 +47,87 @@ async function fetchStatsData() {
   };
 }
 
-async function fetchStreakData() {
-  const res = await fetch(STREAK_URL);
-  const svg = await res.text();
-  if (!res.ok) throw new Error(`Streak fetch failed: ${res.status}`);
+async function fetchStatsViaGitHubGraphQL() {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error('No GITHUB_TOKEN available for GraphQL fallback');
+  const query = `query($login:String!){
+    user(login:$login){
+      name
+      repositories(first:100, ownerAffiliations:OWNER, isFork:false){ nodes{ stargazerCount } }
+      contributionsCollection{
+        totalCommitContributions
+        restrictedContributionsCount
+        totalIssueContributions
+      }
+      allPRs: pullRequests{ totalCount }
+      mergedPRs: pullRequests(states:MERGED){ totalCount }
+      repositoriesContributedTo(contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){ totalCount }
+    }
+  }`;
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'profile-3d-contrib-script',
+    },
+    body: JSON.stringify({ query, variables: { login: USERNAME } }),
+  });
+  if (!res.ok) throw new Error(`GraphQL stats failed: ${res.status}`);
+  const json = await res.json();
+  const u = json?.data?.user;
+  if (!u) throw new Error('GraphQL user missing');
+  const stars = u.repositories.nodes.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+  const commitsRaw =
+    (u.contributionsCollection?.totalCommitContributions || 0) +
+    (u.contributionsCollection?.restrictedContributionsCount || 0);
+  const commits = commitsRaw >= 1000 ? `${(commitsRaw / 1000).toFixed(1)}k` : String(commitsRaw);
+  const prs = u.allPRs?.totalCount || 0;
+  const prsMerged = u.mergedPRs?.totalCount || 0;
+  const mergedPct = prs > 0 ? `${((prsMerged / prs) * 100).toFixed(2)} %` : '0.00 %';
+  const issues = u.contributionsCollection?.totalIssueContributions || 0;
+  const contributed = u.repositoriesContributedTo?.totalCount || 0;
+  return {
+    title: `${u.name || USERNAME}'s GitHub Stats`,
+    rank: commitsRaw >= 1000 ? 'B' : 'C',
+    stars: String(stars),
+    commits,
+    prs: String(prs),
+    prsMerged: String(prsMerged),
+    mergedPct,
+    issues: String(issues),
+    contributed: String(contributed),
+  };
+}
+
+async function fetchStatsData() {
+  for (const url of STATS_URLS) {
+    try {
+      const { ok, status, text } = await fetchTextWithTimeout(url);
+      if (ok && !text.includes('Something went wrong') && text.includes('Total Stars Earned')) {
+        return parseStatsSvg(text);
+      }
+      console.warn(`Stats mirror ${url} returned ${status}`);
+    } catch (err) {
+      console.warn(`Stats mirror ${url} error:`, err.message);
+    }
+  }
+  try {
+    console.log('Falling back to direct GitHub GraphQL API for stats...');
+    return await fetchStatsViaGitHubGraphQL();
+  } catch (err) {
+    console.warn('GraphQL stats fallback failed:', err.message);
+  }
+  const existingPath = path.resolve('assets/components/stats-card.svg');
+  if (fs.existsSync(existingPath)) {
+    console.warn('Using cached stats-card.svg values as resilience fallback');
+    return parseStatsSvg(fs.readFileSync(existingPath, 'utf8'));
+  }
+  throw new Error('All stats sources failed and no cached SVG found');
+}
+
+function parseStreakSvg(svg) {
   const texts = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1].trim());
-  // demolab order: [totalNum, 'Total Contributions', totalDate, 'Current Streak', currDate, currNum, longestNum, 'Longest Streak', longestDate]
   const totalIdx = texts.indexOf('Total Contributions');
   const currIdx = texts.indexOf('Current Streak');
   const longIdx = texts.indexOf('Longest Streak');
@@ -54,6 +139,26 @@ async function fetchStreakData() {
     longest: longIdx > 0 ? texts[longIdx - 1] : '0',
     longestDate: longIdx >= 0 ? texts[longIdx + 1] : '',
   };
+}
+
+async function fetchStreakData() {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const { ok, status, text } = await fetchTextWithTimeout(STREAK_URL);
+      if (ok && text.includes('Total Contributions')) {
+        return parseStreakSvg(text);
+      }
+      console.warn(`Streak attempt ${attempt} returned ${status}`);
+    } catch (err) {
+      console.warn(`Streak attempt ${attempt} error:`, err.message);
+    }
+  }
+  const existingPath = path.resolve('assets/components/streak-card.svg');
+  if (fs.existsSync(existingPath)) {
+    console.warn('Using cached streak-card.svg values as resilience fallback');
+    return parseStreakSvg(fs.readFileSync(existingPath, 'utf8'));
+  }
+  throw new Error('Streak fetch failed and no cached SVG found');
 }
 
 function fieryBorderDefsAndFrame(idPrefix) {
