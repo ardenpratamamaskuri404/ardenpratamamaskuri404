@@ -37,41 +37,62 @@ const activeTiles = tiles.filter((t) => t.d >= 0 && t.lvl > 0);
 
 function buildShortestToTallestRoute(cands, startPt) {
   if (cands.length === 0) return [{ w: 25, d: 2, dh: 0 }];
-  // Group tiles by rounded 1.5px height tier so exact/near-identical heights are chained by nearest neighbor
-  const sortedByH = [...cands].sort((a, b) => a.dh - b.dh);
+  // Split into 3 natural zones (Left <=18, Mid 19..38, Right >=39) so he climbs short -> tall in each zone
+  // without crisscrossing back and forth across the entire board!
+  const zones = [
+    cands.filter((t) => t.w <= 18),
+    cands.filter((t) => t.w >= 19 && t.w <= 38),
+    cands.filter((t) => t.w >= 39),
+  ];
+
+  const pickZoneStops = (arr, maxCount) => {
+    const s = [...arr].sort((a, b) => a.dh - b.dh || a.w - b.w);
+    if (s.length <= maxCount) return s;
+    const out = [];
+    for (let k = 0; k < maxCount - 1; k++) {
+      out.push(s[Math.floor((k * (s.length - 1)) / (maxCount - 1))]);
+    }
+    out.push(s[s.length - 1]); // always keep zone's tallest tower
+    return out;
+  };
+
+  const chosen = [
+    ...pickZoneStops(zones[0], 4),
+    ...pickZoneStops(zones[1], 10),
+    ...pickZoneStops(zones[2], 6),
+  ];
+
+  // Smooth equal-height tie-breaking via nearest-neighbor inside 12px buckets within each zone
   const ordered = [];
   let prev = startPt;
-  let i = 0;
-  while (i < sortedByH.length) {
-    const baseDh = sortedByH[i].dh;
-    const tier = [];
-    while (i < sortedByH.length && sortedByH[i].dh - baseDh <= 1.5) {
-      tier.push(sortedByH[i]);
-      i++;
-    }
-    while (tier.length > 0) {
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      for (let j = 0; j < tier.length; j++) {
-        const pt = posOrTile(tier[j]);
-        const dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = j;
-        }
+  for (const z of [zones[0], zones[1], zones[2]]) {
+    const zSet = chosen.filter((t) => z.includes(t)).sort((a, b) => a.dh - b.dh);
+    let i = 0;
+    while (i < zSet.length) {
+      const baseDh = zSet[i].dh;
+      const tier = [];
+      while (i < zSet.length && zSet[i].dh - baseDh <= 12.0) {
+        tier.push(zSet[i]);
+        i++;
       }
-      const chosen = tier.splice(bestIdx, 1)[0];
-      ordered.push(chosen);
-      prev = posOrTile(chosen);
+      while (tier.length > 0) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let j = 0; j < tier.length; j++) {
+          const pt = posOrTile(tier[j]);
+          const dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = j;
+          }
+        }
+        const picked = tier.splice(bestIdx, 1)[0];
+        ordered.push(picked);
+        prev = posOrTile(picked);
+      }
     }
   }
-  // If >65 active tiles in peak months, keep all tall towers and evenly subsample flat tiles
-  if (ordered.length <= 65) return ordered;
-  const kept = [];
-  const step = ordered.length / 65;
-  for (let k = 0; k < 64; k++) kept.push(ordered[Math.floor(k * step)]);
-  kept.push(ordered[ordered.length - 1]); // Always end on the absolute tallest tower
-  return kept;
+  return ordered.length > 0 ? ordered : [{ w: 25, d: 2, dh: 0 }];
 }
 
 const pStoolPre = tileCenter(21.5, 8.5, 0);
@@ -103,28 +124,6 @@ svg = svg.replace(
 );
 svg = svg.replace(/<animate attributeName="height" values="[^;]+;([^"]+)" dur="3s" repeatCount="1"><\/animate>/g, '');
 
-// 3b. Gradually fade out oldest left-side weeks (w=0..6) to visualize rolling real-time history shifting forward
-svg = svg.replace(
-  /<g transform="translate\(([\d.]+) ([\d.]+)\)">(?=<rect stroke="none")/g,
-  (m, xs, ys) => {
-    const x = +xs;
-    const y = +ys;
-    const tile = tiles.find(
-      (t) => Math.abs(t.x - x) < 0.2 && (Math.abs(t.yTop - y) < 0.2 || Math.abs(t.yBase - y) < 0.2)
-    );
-    const w = tile ? tile.w : Math.round(((x - 140) / 20 + (y - 154.18) / 11.547) / 2);
-    if (w >= 0 && w <= 6) {
-      const op = [0.16, 0.28, 0.42, 0.56, 0.7, 0.84, 0.93][w];
-      const dur = (4.2 + w * 0.4).toFixed(1);
-      const minOp = Math.max(0.04, op - 0.14).toFixed(2);
-      const anim =
-        w <= 3 ? `<animate attributeName="opacity" values="${op};${minOp};${op}" dur="${dur}s" repeatCount="indefinite" />` : '';
-      return `<g transform="translate(${xs} ${ys})" opacity="${op}">${anim}`;
-    }
-    return m;
-  }
-);
-
 // Radar polygon breathes smoothly in continuous loop
 svg = svg.replace(
   /<animate attributeName="points" values="([^;]+);([^"]+)" dur="3s" repeatCount="1"><\/animate>/,
@@ -146,15 +145,79 @@ for (let w = 19; w <= 25; w++) {
 // Insert widened side terrace inside isometric grid <g> right before radar
 svg = svg.replace('</g></g><g transform="translate(980', `</g>${bayTiles.join('')}</g><g transform="translate(980`);
 
-// 5. Build exact SMIL parabolic jump path & pose animations for The Quiet Architect on ALL green blocks (shortest -> tallest)
+// 5. Build exact SMIL timeline in REAL SECONDS so walking (~125px/s) & jumping (~1s/hop) always feel calm and natural!
 const pStool = pStoolPre;
 const pDesk = tileCenter(22.4, 7.6, 0);
 const pBayOut = pBayOutPre;
-const hopPoints = hopRoute.map(posOrTile);
+const hopPoints = hopRoute.map((t, idx) => ({
+  ...posOrTile(t),
+  basePt: tileCenter(t.w, t.d, 0),
+  dh: t.dh,
+  idx,
+}));
 
-const LOOP_DUR = 28; // seconds for smooth climb across all 54+ blocks & return
+// Collect segments in real seconds first, then normalize to [0, 1] keyTimes cleanly
+const timeline = [];
+let totalSec = 0;
+const pushTimed = (kind, opts) => {
+  const startSec = totalSec;
+  totalSec += opts.durSec;
+  timeline.push({ kind, startSec, endSec: totalSec, ...opts });
+};
 
-// Build synchronized timeline keyframes for body position, surface shadow, facing, legs, arms & sit offset
+pushTimed('sit', { pt: pStool, durSec: 3.6, strokes: 6 });
+pushTimed('move', { a: pStool, b: pBayOut, mode: 'walk-out', arcPx: 8, durSec: 1.4, steps: 4 });
+
+let currPt = { ...pBayOut, basePt: pBayOut };
+for (let k = 0; k < hopPoints.length; k++) {
+  const nextPt = hopPoints[k];
+  const dist = Math.hypot(nextPt.x - currPt.x, nextPt.y - currPt.y);
+
+  // If next green block is far away across clusters, calmly walk along the floor first instead of Flash-jumping!
+  if (dist > 150) {
+    // Drop gently off current block onto floor near it if elevated, then walk steadily at ~120px/s to floor beside nextPt
+    const nearCurr = currPt.basePt || currPt;
+    if (Math.hypot(nearCurr.x - currPt.x, nearCurr.y - currPt.y) > 8) {
+      pushTimed('move', { a: currPt, b: nearCurr, mode: 'hop', arcPx: 20, durSec: 0.95, steps: 4 });
+      currPt = nearCurr;
+    }
+    const approachPt = {
+      x: nextPt.basePt.x + (currPt.x < nextPt.basePt.x ? -26 : 26),
+      y: nextPt.basePt.y + (currPt.y < nextPt.basePt.y ? -14 : 14),
+    };
+    const walkDist = Math.hypot(approachPt.x - currPt.x, approachPt.y - currPt.y);
+    const walkSec = Math.max(1.1, walkDist / 120);
+    pushTimed('move', { a: currPt, b: approachPt, mode: 'walk', arcPx: 8, durSec: walkSec, steps: Math.min(8, Math.max(4, Math.round(walkSec * 2.5))) });
+    currPt = approachPt;
+  }
+
+  const hopDist = Math.hypot(nextPt.x - currPt.x, nextPt.y - currPt.y);
+  const hopSec = Math.max(0.9, Math.min(1.5, 0.78 + hopDist * 0.0045));
+  const arcPx = Math.min(44, Math.max(20, 16 + hopDist * 0.14));
+  pushTimed('move', { a: currPt, b: nextPt, mode: 'hop', arcPx, durSec: hopSec, steps: 4 });
+
+  // Brief natural landing pause before next hop so he doesn't flicker/rush
+  pushTimed('land', { pt: nextPt, dir: nextPt.x >= currPt.x - 1 ? 1 : -1, durSec: 0.22 });
+  currPt = nextPt;
+}
+
+// Gentle celebratory bunny-hop at tallest peak, then calm step-down & normal-speed walk back to desk!
+const pPeak = hopPoints[hopPoints.length - 1];
+pushTimed('move', { a: pPeak, b: pPeak, mode: 'hop', arcPx: 30, durSec: 1.0, steps: 4 });
+pushTimed('land', { pt: pPeak, dir: -1, durSec: 0.35 });
+
+const pPeakBase = pPeak.basePt || tileCenter(49, 4, 0);
+pushTimed('move', { a: pPeak, b: pPeakBase, mode: 'hop', arcPx: 26, durSec: 1.15, steps: 4 });
+
+const returnDist = Math.hypot(pBayOut.x - pPeakBase.x, pBayOut.y - pPeakBase.y);
+const returnSec = Math.max(2.2, returnDist / 115); // calm ~115 px/s stroll back home!
+pushTimed('move', { a: pPeakBase, b: pBayOut, mode: 'walk', arcPx: 10, durSec: returnSec, steps: 8 });
+pushTimed('move', { a: pBayOut, b: pStool, mode: 'walk-in', arcPx: 8, durSec: 1.4, steps: 4 });
+pushTimed('sit', { pt: pStool, durSec: 2.2, strokes: 4 });
+
+const LOOP_DUR = Number(totalSec.toFixed(1));
+console.log(`Balanced normal-speed loop duration: ${LOOP_DUR}s across ${hopPoints.length} green blocks`);
+
 const archVals = [];
 const shadVals = [];
 const archTimes = [];
@@ -223,7 +286,7 @@ function addSitSegment(pt, t0, t1, strokes = 4) {
 function addMoveSegment(a, b, mode, arcPx, t0, t1, steps = 4) {
   const dir = b.x >= a.x - 1 ? 1 : -1;
   flipVals.push(`${dir} 1`, `${dir} 1`);
-  flipTimes.push(t0.toFixed(4), (t1 - 0.002).toFixed(4));
+  flipTimes.push(t0.toFixed(4), (t1 - 0.0005).toFixed(4));
 
   const sitStart = mode === 'walk-out' ? '0 11' : '0 0';
   const sitEnd = mode === 'walk-in' ? '0 11' : '0 0';
@@ -234,7 +297,7 @@ function addMoveSegment(a, b, mode, arcPx, t0, t1, steps = 4) {
     const p = i / steps;
     const tf = t0 + (t1 - t0) * p;
     const isHop = mode === 'hop';
-    const bob = isHop ? 4 * p * (1 - p) * arcPx : Math.abs(Math.sin(p * Math.PI * 2)) * 4;
+    const bob = isHop ? 4 * p * (1 - p) * arcPx : Math.abs(Math.sin(p * Math.PI * (steps >= 6 ? 4 : 2))) * 3.5;
     const x = a.x + (b.x - a.x) * p;
     const ySurf = a.y + (b.y - a.y) * p;
     pushPoint({ x, y: ySurf - bob }, { x, y: ySurf }, tf);
@@ -242,35 +305,38 @@ function addMoveSegment(a, b, mode, arcPx, t0, t1, steps = 4) {
 
   const tMid = (t0 + t1) / 2;
   if (mode === 'hop') {
-    legF.push('-18 0 0', '28 0 0', '-20 0 0');
-    legB.push('18 0 0', '-34 0 0', '16 0 0');
+    legF.push('-14 0 0', '24 0 0', '-14 0 0');
+    legB.push('14 0 0', '-28 0 0', '14 0 0');
     legT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
 
-    armF.push('-24 0 0', '-142 0 0', '18 0 0');
-    armB.push('20 0 0', '-132 0 0', '-22 0 0');
+    armF.push('-20 0 0', '-128 0 0', '-12 0 0');
+    armB.push('16 0 0', '-118 0 0', '12 0 0');
     armT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
 
-    headR.push('-4 0 8', '-10 0 8', '6 0 8');
+    headR.push('-2 0 8', '-7 0 8', '4 0 8');
     headT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
 
-    shadRx.push('14', '8', '14');
+    shadRx.push('14', '8.5', '14');
     shadOp.push('0.45', '0.18', '0.45');
     shadT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
   } else {
-    // Normal playful walk / skip
-    legF.push('-24 0 0', '22 0 0', '-20 0 0');
-    legB.push('22 0 0', '-24 0 0', '18 0 0');
-    legT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
+    // Natural calm human walk stride
+    const strideCycles = steps >= 6 ? 4 : 2;
+    for (let s = 0; s <= strideCycles; s++) {
+      const ts = (t0 + ((t1 - t0) * s) / strideCycles).toFixed(4);
+      const sign = s % 2 === 0 ? 1 : -1;
+      legF.push(`${sign * -20} 0 0`);
+      legB.push(`${sign * 20} 0 0`);
+      legT.push(ts);
+      armF.push(`${sign * 18} 0 0`);
+      armB.push(`${sign * -18} 0 0`);
+      armT.push(ts);
+      headR.push(`${sign * 2} 0 8`);
+      headT.push(ts);
+    }
 
-    armF.push('22 0 0', '-24 0 0', '18 0 0');
-    armB.push('-22 0 0', '24 0 0', '-18 0 0');
-    armT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
-
-    headR.push('2 0 8', '-3 0 8', '2 0 8');
-    headT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
-
-    shadRx.push('13', '11', '13');
-    shadOp.push('0.45', '0.35', '0.45');
+    shadRx.push('13', '12', '13');
+    shadOp.push('0.45', '0.38', '0.45');
     shadT.push(t0.toFixed(4), tMid.toFixed(4), t1.toFixed(4));
   }
 }
@@ -282,50 +348,36 @@ function addLandHold(pt, t0, t1, dir = 1) {
   flipVals.push(`${dir} 1`, `${dir} 1`);
   flipTimes.push(t0.toFixed(4), t1.toFixed(4));
 
-  sitVals.push('0 3', '0 0');
+  sitVals.push('0 2.5', '0 0');
   sitTimes.push(t0.toFixed(4), t1.toFixed(4));
 
-  legF.push('-12 0 0', '0 0 0');
-  legB.push('12 0 0', '0 0 0');
+  legF.push('-8 0 0', '0 0 0');
+  legB.push('8 0 0', '0 0 0');
   legT.push(t0.toFixed(4), t1.toFixed(4));
 
-  armF.push('-24 0 0', '-10 0 0');
-  armB.push('18 0 0', '10 0 0');
+  armF.push('-18 0 0', '-8 0 0');
+  armB.push('14 0 0', '8 0 0');
   armT.push(t0.toFixed(4), t1.toFixed(4));
 
-  headR.push('6 0 8', '0 0 8');
+  headR.push('4 0 8', '0 0 8');
   headT.push(t0.toFixed(4), t1.toFixed(4));
 
-  shadRx.push('15', '13');
-  shadOp.push('0.48', '0.45');
+  shadRx.push('14', '13');
+  shadOp.push('0.47', '0.45');
   shadT.push(t0.toFixed(4), t1.toFixed(4));
 }
 
-addSitSegment(pStool, 0.0, 0.055, 4);
-addMoveSegment(pStool, pBayOut, 'walk-out', 10, 0.055, 0.085, 3);
-
-// Continuous shortest -> tallest staircase hops across every green contribution block
-const hopStart = 0.085;
-const hopEnd = 0.885;
-const hopSpan = (hopEnd - hopStart) / hopPoints.length;
-let currPt = pBayOut;
-for (let k = 0; k < hopPoints.length; k++) {
-  const nextPt = hopPoints[k];
-  const t0 = hopStart + k * hopSpan;
-  const t1 = hopStart + (k + 1) * hopSpan;
-  const dist = Math.hypot(nextPt.x - currPt.x, nextPt.y - currPt.y);
-  const arcPx = Math.min(48, Math.max(20, 18 + dist * 0.07));
-  addMoveSegment(currPt, nextPt, 'hop', arcPx, t0, t1, 3);
-  currPt = nextPt;
+for (const seg of timeline) {
+  const t0 = seg.startSec / totalSec;
+  const t1 = seg.endSec / totalSec;
+  if (seg.kind === 'sit') {
+    addSitSegment(seg.pt, t0, t1, seg.strokes);
+  } else if (seg.kind === 'land') {
+    addLandHold(seg.pt, t0, t1, seg.dir);
+  } else {
+    addMoveSegment(seg.a, seg.b, seg.mode, seg.arcPx, t0, t1, seg.steps);
+  }
 }
-
-// Celebratory victory bounce on top of the tallest block, then return to desk!
-const pPeak = hopPoints[hopPoints.length - 1];
-addLandHold(pPeak, 0.885, 0.898, 1);
-addMoveSegment(pPeak, pPeak, 'hop', 38, 0.898, 0.922, 3);
-addMoveSegment(pPeak, pBayOut, 'hop', 60, 0.922, 0.96, 5);
-addMoveSegment(pBayOut, pStool, 'walk-in', 10, 0.96, 0.98, 3);
-addSitSegment(pStool, 0.98, 1.0, 2);
 
 function sanitizeSMIL(vals, times) {
   const outV = [];
