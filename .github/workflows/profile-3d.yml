@@ -25,6 +25,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/enhance-stats.mjs
       - name: Refresh live hero banner repo & star metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/build-profile-hero.mjs
       - name: Commit & Push
         run: |

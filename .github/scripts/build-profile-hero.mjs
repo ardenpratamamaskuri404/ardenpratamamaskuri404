@@ -11,24 +11,41 @@ const buf = Buffer.from(await res.arrayBuffer());
 const mime = res.headers.get('content-type') || 'image/jpeg';
 const avatarDataUri = `data:${mime};base64,${buf.toString('base64')}`;
 
-// Live GitHub metadata (with clean fallback if rate-limited)
-let repoCount = 24;
-let starCount = 9;
+// Live GitHub metadata (authenticated via GITHUB_TOKEN when available to avoid rate limits)
+const existingBanner = fs.existsSync(OUT_PATH) ? fs.readFileSync(OUT_PATH, 'utf8') : '';
+const prevRepoMatch = existingBanner.match(/(\d+)\s+Public Repos/);
+const prevStarMatch = existingBanner.match(/(\d+)\s+GitHub Stars/);
+let repoCount = prevRepoMatch ? Number(prevRepoMatch[1]) : 24;
+let starCount = prevStarMatch ? Number(prevStarMatch[1]) : 9;
+
+const apiHeaders = { 'User-Agent': 'arden-profile-hero-builder' };
+if (process.env.GITHUB_TOKEN) {
+  apiHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+}
+
 try {
-  const [uRes, rRes] = await Promise.all([
-    fetch(`https://api.github.com/users/${USER}`),
-    fetch(`https://api.github.com/users/${USER}/repos?per_page=100`),
-  ]);
+  const uRes = await fetch(`https://api.github.com/users/${USER}`, { headers: apiHeaders });
   if (uRes.ok) {
     const u = await uRes.json();
     if (typeof u.public_repos === 'number') repoCount = u.public_repos;
   }
-  if (rRes.ok) {
+  // Paginate all public owner repos to sum stars accurately even when >100 repos
+  let page = 1;
+  let totalStars = 0;
+  let fetchedAny = false;
+  while (page <= 5) {
+    const rRes = await fetch(`https://api.github.com/users/${USER}/repos?type=owner&per_page=100&page=${page}`, {
+      headers: apiHeaders,
+    });
+    if (!rRes.ok) break;
     const repos = await rRes.json();
-    if (Array.isArray(repos)) {
-      starCount = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-    }
+    if (!Array.isArray(repos)) break;
+    fetchedAny = true;
+    totalStars += repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+    if (repos.length < 100) break;
+    page++;
   }
+  if (fetchedAny) starCount = totalStars;
 } catch {}
 
 // Build discrete letter-by-letter typing steps for the warm visitor greeting
@@ -248,44 +265,47 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width
     </text>
   </g>
 
-  <!-- RIGHT: Minimalist Engineering Mantra Card (No redundant personal identity) -->
-  <g transform="translate(674, 42)">
-    <rect x="0" y="4" width="218" height="256" rx="14" fill="#05080C" opacity="0.8" />
-    <rect x="0" y="0" width="218" height="256" rx="14" fill="url(#panelSurf)" stroke="#233042" stroke-width="1.3" />
-    <rect x="1" y="1" width="216" height="1" fill="#FFFFFF" fill-opacity="0.08" />
+  <!-- RIGHT: Daily Motivation Card (Keep Always Learning · Always Building footer) -->
+  <g transform="translate(668, 32)">
+    <rect x="0" y="4" width="226" height="276" rx="14" fill="#05080C" opacity="0.82" />
+    <rect x="0" y="0" width="226" height="276" rx="14" fill="url(#panelSurf)" stroke="#233042" stroke-width="1.3" />
+    <rect x="1" y="1" width="224" height="1" fill="#FFFFFF" fill-opacity="0.08" />
 
-    <!-- Card Header with Compass / Quote Icon -->
-    <g transform="translate(16, 16)">
-      <g transform="translate(0, 0) scale(0.68)" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Card Header -->
+    <g transform="translate(16, 15)">
+      <g transform="translate(0, 0) scale(0.66)" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
       </g>
-      <text x="24" y="13" fill="#FAFAFA" font-size="12" font-weight="800" letter-spacing="0.8" font-family="'Segoe UI', Ubuntu, sans-serif">ENGINEERING MINDSET</text>
+      <text x="23" y="13" fill="#FAFAFA" font-size="11.8" font-weight="800" letter-spacing="0.8" font-family="'Segoe UI', Ubuntu, sans-serif">DAILY MOTIVATION</text>
     </g>
-    <rect x="16" y="40" width="186" height="1.5" fill="url(#nameGrad)" opacity="0.4" />
+    <rect x="16" y="38" width="194" height="1.5" fill="url(#nameGrad)" opacity="0.45" />
 
-    <!-- Clean Motivational Quotes (Spacious, uncrowded) -->
-    <g transform="translate(18, 72)" font-family="'Segoe UI', Ubuntu, sans-serif">
-      <text x="0" y="0" fill="#F8FAFC" font-size="15.5" font-weight="700">"Code with clarity.</text>
-      <text x="0" y="28" fill="#38BDF8" font-size="15.5" font-weight="700">Ship with purpose.</text>
-      <text x="0" y="56" fill="#34D399" font-size="15.5" font-weight="700">Keep learning daily."</text>
-
-      <rect x="0" y="80" width="44" height="2" rx="1" fill="#334155" />
-
-      <text x="0" y="106" fill="#94A3B8" font-size="12" font-weight="500">Great software is crafted</text>
-      <text x="0" y="124" fill="#94A3B8" font-size="12" font-weight="500">one clean commit at a time.</text>
+    <!-- Daily Motivation Passage (cleanly wrapped) -->
+    <g transform="translate(16, 59)" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="10.8" font-weight="500" fill="#CBD5E1">
+      <text x="0" y="0">You don't have to have</text>
+      <text x="0" y="16">everything figured out today.</text>
+      <text x="0" y="32">Just take a deep breath, focus</text>
+      <text x="0" y="48">on the small things you can</text>
+      <text x="0" y="64">control, and take it one step at</text>
+      <text x="0" y="80">a time. Even the slowest progress</text>
+      <text x="0" y="96">is still moving you forward, and</text>
+      <text x="0" y="112">you're doing much better than</text>
+      <text x="0" y="128">you give yourself credit for.</text>
+      <text x="0" y="148" fill="#34D399" font-weight="700">Keep going—better days are</text>
+      <text x="0" y="164" fill="#38BDF8" font-weight="700">quietly on their way.</text>
     </g>
 
-    <!-- Bottom Animated Status Bar -->
-    <g transform="translate(16, 224)">
-      <rect x="0" y="0" width="186" height="2" rx="1" fill="#1E293B" />
-      <rect x="0" y="0" width="70" height="2" rx="1" fill="url(#nameGrad)">
-        <animate attributeName="x" values="0;116;0" dur="3.6s" repeatCount="indefinite" />
+    <!-- Bottom Animated Status Bar + Preserved Mantra Footer -->
+    <g transform="translate(16, 244)">
+      <rect x="0" y="0" width="194" height="2" rx="1" fill="#1E293B" />
+      <rect x="0" y="0" width="72" height="2" rx="1" fill="url(#nameGrad)">
+        <animate attributeName="x" values="0;122;0" dur="3.6s" repeatCount="indefinite" />
       </rect>
-      <text x="0" y="16" fill="#64748B" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace">Always Learning · Always Building</text>
+      <text x="0" y="16" fill="#64748B" font-size="10" font-weight="600" font-family="'JetBrains Mono', ui-monospace, monospace">Always Learning · Always Building</text>
     </g>
   </g>
 </svg>`;
 
 fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
 fs.writeFileSync(OUT_PATH, svg, 'utf8');
-console.log(`Built profile-banner-v2.svg (${(Buffer.byteLength(svg) / 1024).toFixed(1)} KB, repos=${repoCount}, stars=${starCount})`);
+console.log(`Built profile-banner-v4.svg (${(Buffer.byteLength(svg) / 1024).toFixed(1)} KB, repos=${repoCount}, stars=${starCount})`);
