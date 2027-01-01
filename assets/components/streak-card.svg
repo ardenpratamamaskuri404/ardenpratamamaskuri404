@@ -356,7 +356,7 @@
 
   <!-- Column 1: Total Contributions -->
   <g transform="translate(79, 108)">
-    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">1,355</text>
+    <text x="0" y="0" text-anchor="middle" fill="#38BDF8" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">1,805</text>
     <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Total Contributions</text>
     <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Aug 25, 2024 - Present</text>
   </g>
@@ -413,6 +413,6 @@
   <g transform="translate(371, 108)">
     <text x="0" y="0" text-anchor="middle" fill="#34D399" font-size="28" font-weight="800" font-family="'Segoe UI', Ubuntu, Sans-Serif">11</text>
     <text x="0" y="30" text-anchor="middle" fill="#E4E4E7" font-size="13" font-weight="600" font-family="'Segoe UI', Ubuntu, Sans-Serif">Longest Streak</text>
-    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Dec 2, 2026 - Dec 12, 2026</text>
+    <text x="0" y="54" text-anchor="middle" fill="#71717A" font-size="11.5" font-weight="500" font-family="'Segoe UI', Ubuntu, Sans-Serif">Aug 13, 2026 - Aug 23, 2026</text>
   </g>
 </svg>
